@@ -1,0 +1,42 @@
+# Refreshes the Road to Glory data from Sleeper and commits it, so the site and the
+# iPhone widget always read current results, standings and projections.
+# Live points during games don't come from here: the site and the widget ask Sleeper directly.
+name: Update league data
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # every 6 hours, every day
+    - cron: "7 * * * 0,1,2,5"   # every hour on NFL game days (Sun, Mon, Tue, Fri in UTC: covers Thu/Sun/Mon US games)
+  workflow_dispatch: {}          # run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch from Sleeper
+        run: python build.py
+      - name: Build the site's data files
+        run: python derive.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "road-to-glory-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/league.json data/matchups.json data/espn.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git add data/snapshot.json data/league_scoring.csv
+            git commit -m "Update league data $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi
