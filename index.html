@@ -144,6 +144,11 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
       </span>
     </label>
     <a href="#/uitleg" style="font:500 14px var(--body);color:var(--ink-2)" style-hover="color:var(--pink)">Glossary</a>
+    <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+      <span style="display:inline-flex;align-items:center;gap:8px;font:500 13px var(--body);color:var(--ink-2)">{{ acctName }}
+        <button type="button" onClick="{{ signOut }}" style="border:0;background:transparent;padding:0;color:var(--ink-2);font:500 13px var(--body);text-decoration:underline;cursor:pointer" style-hover="color:var(--pink)">Sign out</button>
+      </span>
+    </sc-if>
     
     </div>
     <span class="m-hdr-line" aria-hidden="true" style="position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff4f9a,#ff8c42 55%,#ffd04a)"></span>
@@ -959,6 +964,18 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 
 </main>
 
+<sc-if value="{{ askAccount }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-labelledby="acct-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(14,9,40,0.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+    <div style="width:min(420px,100%);display:flex;flex-direction:column;gap:12px;padding:24px;border:2px solid var(--rule-strong);border-radius:20px;background:var(--night-2)">
+      <span id="acct-title" style="font:800 34px/0.95 var(--display);font-stretch:64%;text-transform:uppercase;color:var(--cream)">Sign in with Sleeper</span>
+      <p style="margin:0;font:400 15px/1.45 var(--body);color:var(--ink-2)">Type your Sleeper username. The site then opens on your team and your matchup, and remembers you on this device until you sign out.</p>
+      <label for="acct-user" style="margin-top:4px;font:600 13px var(--body);color:var(--ink-2)">Sleeper username</label>
+      <input id="acct-user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" onInput="{{ acctInput }}" onKeyDown="{{ acctKey }}" style="min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--rule-strong);background:var(--night);color:var(--cream);font:500 16px var(--body)">
+      <sc-if value="{{ acctErrOn }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:500 14px/1.4 var(--body);color:var(--pink)">{{ acctErr }}</span></sc-if>
+      <button type="button" onClick="{{ acctGo }}" style="min-height:46px;border:0;border-radius:999px;background:var(--pink);color:var(--night);font:700 15px var(--body);cursor:pointer">{{ acctBtn }}</button>
+    </div>
+  </div>
+</sc-if>
 <sc-if value="{{ toastShow }}" hint-placeholder-val="{{ false }}">
   <div class="m-toast" role="status" style="position:fixed;right:20px;bottom:20px;z-index:50;width:min(380px,calc(100vw - 40px));padding:18px 18px 18px 20px;border-radius:20px;background:var(--cream);color:var(--night);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px;opacity:{{ toastIn }};transform:translateY({{ toastY }});transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -996,7 +1013,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;typeface&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Archivo + JetBrains Mono&quot;,&quot;Big Shoulders + Plex Mono&quot;,&quot;Barlow Condensed + Fira Code&quot;,&quot;Antonio + Geist Mono&quot;],&quot;default&quot;:&quot;Archivo + JetBrains Mono&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Type&quot;},&quot;startTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;matchup&quot;,&quot;team&quot;,&quot;stand&quot;,&quot;managers&quot;,&quot;rosters&quot;,&quot;uitleg&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
 class Component extends DCLogic {
-  state = { narrow: typeof window !== 'undefined' && window.innerWidth < 700, navPage: null, M: null, mw: null, mg: null, D: null, page: 'home', team: null, week: 11, bumpTeam: null, draftFilter: 'all', enter: true, y: 0, progress: 0, copied: false };
+  state = { account: (() => { try { return JSON.parse(localStorage.getItem('rtg.account') || 'null'); } catch (e) { return null; } })(), acctErr: '', acctBusy: false, narrow: typeof window !== 'undefined' && window.innerWidth < 700, navPage: null, M: null, mw: null, mg: null, D: null, page: 'home', team: null, week: 11, bumpTeam: null, draftFilter: 'all', enter: true, y: 0, progress: 0, copied: false };
   FONTS = {
     'Archivo + JetBrains Mono': ['"Archivo",system-ui,sans-serif', '"Archivo",system-ui,sans-serif', '"JetBrains Mono",ui-monospace,monospace'],
     'Big Shoulders + Plex Mono': ['"Big Shoulders Display",system-ui,sans-serif', '"Public Sans",system-ui,sans-serif', '"IBM Plex Mono",ui-monospace,monospace'],
@@ -1062,8 +1079,10 @@ class Component extends DCLogic {
   componentDidMount() {
     this.toastT = setTimeout(() => this.setState({ toastIn: true }), 900);
     fetch('data/espn.json').then(r => r.json()).then(E => { this.E = E; this.forceUpdate(); });
-    fetch('data/matchups.json').then(r => r.json()).then(M => this.setState({ M }));
-    fetch('data/league.json').then(r => r.json()).then(D => { this.C = this.compute(D); this.SIM = this.simulate(this.C, D); this.ODDS = Object.fromEntries(this.C.st.map(t => [t.name, Math.round(this.SIM[t.id].po)])); this.setState({ D, team: this.C.st[0].id }); });
+    fetch('data/matchups.json').then(r => r.json()).then(M => this.setState({ M }, () => this.pollLive()));
+    fetch('data/league.json').then(r => r.json()).then(D => { this.C = this.compute(D); this.SIM = this.simulate(this.C, D); this.ODDS = Object.fromEntries(this.C.st.map(t => [t.name, Math.round(this.SIM[t.id].po)])); const mine = this.state.account && this.C.byId[this.state.account.rosterId] ? this.state.account.rosterId : this.C.st[0].id; this.setState({ D, team: mine }, () => this.pollLive()); });
+    this.onVis = () => { if (!document.hidden) this.pollLive(); };
+    document.addEventListener('visibilitychange', this.onVis);
     this.onHash = () => this.route(true); window.addEventListener('hashchange', this.onHash); this.route(false);
     this.onScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; this.setState({ y: scrollY, progress: m > 0 ? Math.min(1, scrollY / m) : 0 }); };
     this.fieldTimer = setTimeout(() => { this.fieldSeen = true; this.forceUpdate(); }, 2500);
@@ -1071,7 +1090,74 @@ class Component extends DCLogic {
     this.onResize = () => { const n = window.innerWidth < 700; if (n !== this.state.narrow) this.setState({ narrow: n }); }; window.addEventListener('resize', this.onResize); this.onResize();
   }
   componentDidUpdate() { const k = this.state.page + '|' + this.state.navPage + '|' + this.state.narrow; if (k === this._navKey) return; this._navKey = k; const a = document.querySelector('nav a[aria-current="page"]'), box = a && a.parentNode; if (box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: Math.max(0, a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2), behavior: 'smooth' }); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('scroll', this.onScroll); clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.fieldTimer); clearTimeout(this.toastT); }
+  // Sign in once with a Sleeper username; remembered on this device until Sign out
+  async signIn() {
+    const raw = (this.acctDraft || '').trim(), D = this.state.D;
+    if (!D || this.state.acctBusy) return;
+    if (!raw) return this.setState({ acctErr: 'Type your Sleeper username.' });
+    this.setState({ acctBusy: true, acctErr: '' });
+    const API = 'https://api.sleeper.app/v1/', get = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const user = await get(API + 'user/' + encodeURIComponent(raw));
+    let rid = null;
+    if (user && user.user_id) { const rs = await get(API + 'league/' + D.league.league_id + '/rosters'); const ro = (rs || []).find(x => x.owner_id === user.user_id || (x.co_owners || []).includes(user.user_id)); if (ro) rid = ro.roster_id; }
+    if (!rid) { const names = [raw, user && user.display_name, user && user.username].filter(Boolean).map(x => x.toLowerCase()); const t = D.teams.find(t => names.includes((t.user || '').toLowerCase())); if (t) rid = t.id; }
+    if (!rid) return this.setState({ acctBusy: false, acctErr: user ? (user.display_name || raw) + ' is not in the Road to Glory league.' : 'No Sleeper account called "' + raw + '" was found. Check the spelling.' });
+    const acct = { username: user ? user.username : raw, userId: user ? user.user_id : null, name: (user && user.display_name) || (D.teams.find(t => t.id === rid) || {}).user || raw, rosterId: rid };
+    try { localStorage.setItem('rtg.account', JSON.stringify(acct)); } catch (e) {}
+    this.setState({ account: acct, team: rid, mg: null, acctBusy: false, acctErr: '' });
+  }
+  signOut() {
+    try { localStorage.removeItem('rtg.account'); } catch (e) {}
+    this.acctDraft = '';
+    this.setState({ account: null, acctErr: '' });
+  }
+  // Live scores: while games are on, ask Sleeper every 30 seconds and show them on the Matchup page
+  async pollLive() {
+    clearTimeout(this.liveTimer);
+    const again = ms => { this.liveTimer = setTimeout(() => this.pollLive(), ms); };
+    const { D, M } = this.state;
+    if (!D || !M || !M.next) return;
+    if (document.hidden) return;
+    const API = 'https://api.sleeper.app/v1/', get = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const st = await get(API + 'state/nfl'), w = M.next.w;
+    if (!st || st.week !== w || st.season_type !== 'regular') { if (this.state.live) this.setState({ live: null }); return again(15 * 60000); }
+    const ms = await get(API + 'league/' + D.league.league_id + '/matchups/' + w);
+    if (!ms || !ms.some(m => m.points)) { if (this.state.live) this.setState({ live: null }); return again(5 * 60000); }
+    const stats = await get(API + 'stats/nfl/regular/' + D.league.season + '/' + w);
+    this.setState({ live: this.buildLive(w, ms, stats) });
+    again(30000);
+  }
+  buildLive(w, ms, stats) {
+    const { D, M } = this.state, info = {}, pre = {}, byR = {};
+    D.rosters.forEach(r => r.players.forEach(p => { info[p[6]] = p; }));
+    M.next.games.forEach(g => g.forEach(s => s.st.forEach(r => { pre[r[1]] = r; })));
+    ms.forEach(m => { byR[m.roster_id] = m; });
+    const statOf = pid => !stats ? null : Array.isArray(stats) ? ((stats.find(x => x.player_id === pid) || {}).stats || null) : (stats[pid] || null);
+    const side = s => {
+      const m = byR[s.id];
+      if (!m) return { ...s, pts: 0, pace: s.proj, left: s.st.length };
+      let pace = 0;
+      const st = (m.starters || []).map((pid, i) => {
+        const old = s.st[i] || [], inf = info[pid], name = inf ? inf[0] : old[1] || pid, pos = inf ? inf[1] : old[2] || '', team = inf ? inf[2] : old[3] || '';
+        const pr = pre[name] ? pre[name][4] : 0, got = (m.starters_points || [])[i] || 0, x = statOf(pid), played = !!(x && x.gp) || got !== 0;
+        pace += played ? got : pr;
+        return [old[0] || '', name, pos, team, pr, Math.round(got * 100) / 100, this.statLine(pos, x), played];
+      });
+      const pp = m.players_points || {}, bench = (m.players || []).filter(p => !(m.starters || []).includes(p)).map(p => [info[p] ? info[p][0] : p, info[p] ? info[p][1] : '', pp[p] || 0]).sort((a, b) => b[2] - a[2]).slice(0, 3);
+      return { id: s.id, pts: m.points || 0, proj: s.proj, pace, st, bench, left: st.filter(r => !r[7]).length };
+    };
+    return { w, at: Date.now(), games: M.next.games.map(g => g.map(side)) };
+  }
+  statLine(pos, x) {
+    if (!x) return '';
+    const g = k => x[k] || 0, n = v => String(Math.round(v * 10) / 10), out = [];
+    if (pos === 'DEF') { if (g('sack')) out.push(n(g('sack')) + ' sacks'); if (g('int')) out.push(n(g('int')) + ' INT'); if (g('def_td')) out.push(n(g('def_td')) + ' def TD'); if (g('def_st_td')) out.push(n(g('def_st_td')) + ' ret TD'); if (g('safe')) out.push(n(g('safe')) + ' safety'); if ('pts_allow' in x) out.push(n(g('pts_allow')) + ' pts allowed'); return out.join(', '); }
+    if (pos === 'K') { if (g('fgm')) out.push(n(g('fgm')) + ' FG'); if (g('xpm')) out.push(n(g('xpm')) + ' XP'); return out.join(', '); }
+    [['pass_yd', 'pass yd'], ['pass_td', 'pass TD'], ['pass_int', 'INT'], ['rush_yd', 'rush yd'], ['rush_td', 'rush TD'], ['rec_yd', 'rec yd'], ['rec_td', 'rec TD'], ['fum_lost', 'fum lost']].forEach(([k, t]) => { if (g(k)) out.push(n(g(k)) + ' ' + t); });
+    return out.join(', ');
+  }
+  componentWillUnmount() {
+    clearTimeout(this.liveTimer); if (this.onVis) document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('resize', this.onResize); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('scroll', this.onScroll); clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.fieldTimer); clearTimeout(this.toastT); }
   route(anim) {
     const page = (location.hash.replace(/^#\/?/, '') || (this.props.startTab ?? 'home'));
     const grp = this.GROUPS.find(g => g[0] === page) || this.GROUPS.find(g => g[2].includes(page));
@@ -1143,6 +1229,7 @@ class Component extends DCLogic {
       enterOp: S.enter ? 1 : 0, enterY: S.enter ? '0px' : '14px',
       markSize: S.narrow ? '48px' : '84px', bumpHint: S.narrow ? 'Tap a line or name to trace a team, swipe for more weeks' : 'Hover a line or name to trace a team', trendCols: S.narrow ? 'minmax(0,1fr)' : 'minmax(140px,1fr) minmax(0,1.4fr) minmax(0,1.3fr)', narrow: S.narrow, wide: !S.narrow, slotCols: S.narrow ? 'minmax(0,1fr) 44px minmax(0,1fr)' : '48px minmax(0,1fr) 64px minmax(0,1fr) 48px', avDisplay: S.narrow ? 'none' : 'inline-flex',
       tierKey: [['var(--tier-good)', 'Over 110% of projection'], ['var(--tier-ok)', '90 to 110%'], ['var(--tier-bad)', 'Under 90%'], ['var(--cream)', 'No projection']].map(([color, label]) => ({ color, label })),
+      askAccount: false, signedIn: false, acctName: '', acctErr: '', acctErrOn: false, acctBtn: 'Sign in', acctInput: () => {}, acctKey: () => {}, acctGo: () => {}, signOut: () => {},
       teamOpts: [], teamVal: '', pickTeam: e => this.setState({ team: +e.target.value, mg: null }),
       tabs: this.GROUPS.map(p => { const on = p[0] === (S.navPage ?? page); return { label: p[1], href: '#/' + (p[0] === 'home' ? '' : p[0]), current: on ? 'page' : undefined, bg: on ? 'var(--pink)' : 'transparent', fg: on ? 'var(--night)' : 'var(--cream)', hoverFg: on ? 'var(--night)' : 'var(--pink)', border: on ? 'var(--pink)' : 'var(--rule)' }; }),
       isHome: page === 'home', isPage: page !== 'home',
@@ -1183,7 +1270,11 @@ class Component extends DCLogic {
         (() => { const cut = C.st[5].w; const race = C.st.slice(4, 8).filter(t => Math.abs(t.w - cut) <= 1).slice(0, 3); return { label: 'Playoff bubble', team: 'Fighting for 5th and 6th', value: String(race.length), unit: 'managers', sub: '', bg: 'var(--pink)', chips: race.map(t => ({ name: t.name, odds: this.nth(t.rank) + ', ' + t.w + '-' + t.l })) }; })()
       ]; }
     base.tickerLoop = [...lg, ...lg].map(([a, b]) => { const A = C.byId[a.id], B = C.byId[b.id]; return { w: C.nm[a.id], ws: a.pts.toFixed(2), ls: b.pts.toFixed(2), l: C.nm[b.id], wr: '#' + A.rank, lr: '#' + B.rank, wrec: A.w + '-' + A.l, lrec: B.w + '-' + B.l }; });
-    base.toastShow = S.page === 'home' && !S.toastClosed; base.toastIn = S.toastIn && !S.toastClosed ? 1 : 0; base.toastY = S.toastIn ? '0px' : '24px';
+    base.askAccount = !S.account; base.signedIn = !!S.account; base.acctName = S.account ? S.account.name : '';
+    base.acctErr = S.acctErr || ''; base.acctErrOn = !!S.acctErr; base.acctBtn = S.acctBusy ? 'Checking…' : 'Sign in';
+    base.acctInput = e => { this.acctDraft = e.target.value; }; base.acctKey = e => { if (e.key === 'Enter') this.signIn(); };
+    base.acctGo = () => this.signIn(); base.signOut = () => this.signOut();
+    base.toastShow = S.page === 'home' && !S.toastClosed && !!S.account; base.toastIn = S.toastIn && !S.toastClosed ? 1 : 0; base.toastY = S.toastIn ? '0px' : '24px';
     base.toastTitle = `Week ${lastW} is final`; base.toastBody = `${C.nm[top.id]} topped the week with ${fmt1(top.pts)}. See every result and what it changed.`;
     base.closeToast = () => this.setState({ toastClosed: true });
     const lucky = [...C.st].sort((a, b) => b.luck - a.luck)[0], coach = [...C.st].sort((a, b) => b.eff - a.eff)[0], steady = [...C.st].sort((a, b) => a.sd - b.sd)[0];
@@ -1335,33 +1426,46 @@ class Component extends DCLogic {
       base.draftMine = base.draftRows.flatMap(r => r.cells.filter((c, s) => c.full && slotTeam[s + 1] && S.D.draft.find(d => d[0] === r.round && d[1] === s + 1 && d[2] === tid)));
     }
     if (has('matchup')) {
-      const M = S.M, nextW = M ? M.next.w : lastW + 1, mw = S.mw ?? lastW, proj = mw > lastW;
+      const M = S.M, nextW = M && M.next ? M.next.w : lastW + 1, mw = S.mw ?? lastW, proj = mw > lastW;
+      const liveW = S.live && M && M.next && S.live.w === M.next.w ? S.live.w : null, LV = proj && liveW === mw ? S.live : null;
       const sgn = v => (v >= 0 ? '+' : '') + v.toFixed(1), up = 'var(--good)', down = 'var(--bad)';
       const wl = [...C.wk, nextW], wi = wl.indexOf(mw);
-      base.mwOpts = wl.map(n => ({ v: String(n), label: n > lastW ? 'Week ' + n + ', projected' : 'Week ' + n })); base.mwVal = String(mw); base.mwLabelNum = mw;
+      base.mwOpts = wl.map(n => ({ v: String(n), label: n > lastW ? 'Week ' + n + (n === liveW ? ', live' : ', projected') : 'Week ' + n })); base.mwVal = String(mw); base.mwLabelNum = mw;
       base.pickMw = e => this.setState({ mw: +e.target.value, mg: null });
       base.mwPrev = () => wi > 0 && this.setState({ mw: wl[wi - 1], mg: null }); base.mwNext = () => wi < wl.length - 1 && this.setState({ mw: wl[wi + 1], mg: null });
       base.mwPrevOp = wi > 0 ? 1 : 0.35; base.mwNextOp = wi < wl.length - 1 ? 1 : 0.35;
-      if (!M) { base.mGames = []; base.mx = { a: {}, b: {}, shares: [], plays: [], rows: [], ladder: [], impact: [] }; }
+      if (!M || (proj && !M.next)) { base.mGames = []; base.mx = { a: {}, b: {}, shares: [], plays: [], rows: [], ladder: [], impact: [] }; }
       else {
-        const val = s => proj ? s.proj : s.pts;
-        const games = (proj ? M.next.games : M.weeks[mw]).map(([x, y]) => val(x) >= val(y) ? [x, y] : [y, x]);
+        const val = s => LV ? s.pts : proj ? s.proj : s.pts;
+        const games = (LV ? LV.games : proj ? M.next.games : M.weeks[mw]).map(([x, y]) => val(x) >= val(y) ? [x, y] : [y, x]);
         const teamId = S.team ?? C.st[0].id;
         let gi = S.mg ?? games.findIndex(g => g.some(s => s.id === teamId)); if (gi < 0) gi = 0;
-        base.mGames = games.map((g, i) => ({ a: C.nm[g[0].id], b: C.nm[g[1].id], as: proj ? g[0].proj.toFixed(1) : g[0].pts.toFixed(2), bs: proj ? g[1].proj.toFixed(1) : g[1].pts.toFixed(2), aW: proj ? 500 : 700, bW: 500, ...this.pill(i === gi), pick: () => this.setState({ mg: i }) }));
+        base.mGames = games.map((g, i) => ({ a: C.nm[g[0].id], b: C.nm[g[1].id], as: LV ? g[0].pts.toFixed(1) : proj ? g[0].proj.toFixed(1) : g[0].pts.toFixed(2), bs: LV ? g[1].pts.toFixed(1) : proj ? g[1].proj.toFixed(1) : g[1].pts.toFixed(2), aW: proj && !LV ? 500 : 700, bW: 500, ...this.pill(i === gi), pick: () => this.setState({ mg: i }) }));
         const [A, B] = games[gi], nA = C.nm[A.id], nB = C.nm[B.id];
         const side = (s, win) => { const d = s.pts - s.proj; return { name: C.nm[s.id], res: proj ? (win ? 'Fav' : 'Dog') : (win ? 'W' : 'L'), resBg: win ? 'var(--cream)' : 'var(--rule)', resFg: win ? 'var(--night)' : 'var(--cream)', score: proj ? s.proj.toFixed(1) : s.pts.toFixed(2), scoreColor: win ? 'var(--top)' : 'var(--cream)', projLine: proj ? 'Projected, starters as set' : 'Projected ' + s.proj.toFixed(1), delta: proj ? '' : sgn(d) + ' (' + Math.round(s.pts / s.proj * 100) + '%)', deltaColor: proj ? 'var(--cream)' : (d >= 0 ? 'var(--top)' : 'var(--low)') }; };
+        const sideL = (s, win) => ({ ...side(s, win), res: win ? 'Lead' : 'Trail', score: s.pts.toFixed(1), projLine: 'Live · on pace for ' + s.pace.toFixed(1), delta: '', deltaColor: 'var(--cream)' });
         const shares = [{ label: 'Projected', a: A.proj.toFixed(1), b: B.proj.toFixed(1), aLbl: A.proj.toFixed(1), bLbl: B.proj.toFixed(1) }];
+        if (LV) shares.push({ label: 'Live', a: Math.max(0, A.pts).toFixed(1), b: Math.max(0, B.pts).toFixed(1), aLbl: A.pts.toFixed(1), bLbl: B.pts.toFixed(1) }, { label: 'On pace', a: A.pace.toFixed(1), b: B.pace.toFixed(1), aLbl: A.pace.toFixed(1), bLbl: B.pace.toFixed(1) });
         if (!proj) shares.push({ label: 'Final', a: A.pts.toFixed(2), b: B.pts.toFixed(2), aLbl: A.pts.toFixed(2), bLbl: B.pts.toFixed(2) });
         const all = [...A.st.map(p => [p, A]), ...B.st.map(p => [p, B])], mx = Math.max(1, ...all.map(([p]) => Math.max(p[4], p[5] || 0)));
-        const pv = p => proj ? p[4] : p[5], sideCol = s => s === A ? 'var(--side-a)' : 'var(--side-b)';
+        const pv = p => LV ? (p[5] || 0) : proj ? p[4] : p[5], sideCol = s => s === A ? 'var(--side-a)' : 'var(--side-b)';
         const SC = this.SC;
-        const cell = (p, o) => { const v = pv(p), d = (p[5] || 0) - p[4]; return { name: p[1], img: this.ph(p[1]).img, ini: this.ph(p[1]).ini, fit: this.ph(p[1]).fit, pos: p[2], posColor: SC[p[2]] || 'var(--ink-2)', meta: (p[3] || 'FA') + (!proj && p[6] ? ': ' + p[6] : ''), pts: v.toFixed(1), ptsColor: proj ? 'var(--cream)' : this.tier(p[5], p[4]), fill: proj ? 'var(--rule-strong)' : this.tier(p[5], p[4]), w: (Math.max(0, v) / mx * 100).toFixed(1) + '%', tick: (p[4] / mx * 100).toFixed(1) + '%', delta: proj || !p[4] ? '' : sgn(d), dColor: proj ? 'var(--cream)' : this.tier(p[5], p[4]) }; };
+        const cell = (p, o) => { const v = pv(p), d = (p[5] || 0) - p[4], fin = !proj || (LV && p[7]); return { name: p[1], img: this.ph(p[1]).img, ini: this.ph(p[1]).ini, fit: this.ph(p[1]).fit, pos: p[2], posColor: SC[p[2]] || 'var(--ink-2)', meta: (p[3] || 'FA') + ((!proj || LV) && p[6] ? ': ' + p[6] : LV && !p[7] ? ': yet to play' : ''), pts: v.toFixed(1), ptsColor: fin ? this.tier(p[5], p[4]) : 'var(--cream)', fill: fin ? this.tier(p[5], p[4]) : 'var(--rule-strong)', w: (Math.max(0, v) / mx * 100).toFixed(1) + '%', tick: (p[4] / mx * 100).toFixed(1) + '%', delta: !fin || !p[4] ? '' : sgn(d), dColor: fin ? this.tier(p[5], p[4]) : 'var(--cream)' }; };
         const rows = A.st.map((pa, i) => { const pb = B.st[i]; return { slot: pa[0], slotBg: pa[0] === 'FLEX' ? 'linear-gradient(90deg,#00ceb8,#58a7ff 50%,#ffae58)' : SC[pa[0]], slotFg: 'var(--night)', a: cell(pa, pb), b: cell(pb, pa), grow: S.enter ? 1 : 0, delay: (i * 0.04).toFixed(2) + 's', diff: pv(pa) - pv(pb), pa, pb }; });
         const swing = rows.reduce((m, r) => Math.abs(r.diff) > Math.abs(m.diff) ? r : m);
         const sw = swing.diff >= 0 ? [swing.pa, swing.pb, A] : [swing.pb, swing.pa, B];
         let plays, summary;
-        if (!proj) {
+        if (LV) {
+          const done = all.filter(([p]) => p[7]), left = A.left + B.left, gap = A.pace - B.pace;
+          const top = done.length ? done.reduce((m, x) => x[0][5] > m[0][5] ? x : m) : null, over = done.length ? done.reduce((m, x) => x[0][5] - x[0][4] > m[0][5] - m[0][4] ? x : m) : null;
+          plays = [
+            top && { label: 'Top performer so far', value: top[0][5].toFixed(1), who: top[0][1], sub: C.nm[top[1].id] + (top[0][6] ? '. ' + top[0][6] : ''), color: 'var(--top)', side: sideCol(top[1]) },
+            over && { label: 'Beating his projection most', value: sgn(over[0][5] - over[0][4]), who: over[0][1], sub: C.nm[over[1].id] + ', projected ' + over[0][4].toFixed(1), color: up, side: sideCol(over[1]) },
+            { label: 'On pace to win by', value: Math.abs(gap).toFixed(1), who: gap >= 0 ? nA : nB, sub: 'Points so far plus projections for who is still to play', color: 'var(--cream)', side: gap >= 0 ? 'var(--side-a)' : 'var(--side-b)' },
+            { label: 'Still to play', value: String(left), who: A.left + ' for ' + nA, sub: B.left + ' for ' + nB, color: 'var(--cream)', side: 'var(--side-a)' }
+          ].filter(Boolean);
+          summary = (A.pts === B.pts ? nA + ' and ' + nB + ' are level at ' + A.pts.toFixed(1) : nA + ' leads ' + nB + ' ' + A.pts.toFixed(1) + ' to ' + B.pts.toFixed(1)) + ', with ' + left + ' starter' + (left === 1 ? '' : 's') + ' still to play. On pace for ' + A.pace.toFixed(1) + ' to ' + B.pace.toFixed(1) + '.';
+        } else if (!proj) {
           const top = all.reduce((m, x) => x[0][5] > m[0][5] ? x : m), over = all.reduce((m, x) => x[0][5] - x[0][4] > m[0][5] - m[0][4] ? x : m), under = all.reduce((m, x) => x[0][5] - x[0][4] < m[0][5] - m[0][4] ? x : m);
           const bench = [[A.bench[0], A], [B.bench[0], B]].filter(x => x[0]).reduce((m, x) => !m || x[0][2] > m[0][2] ? x : m, null);
           plays = [
@@ -1412,7 +1516,7 @@ class Component extends DCLogic {
           }
           return { name: C.nm[id], color: hl[id], facts, next, nextTitle: next.length ? (next.some(n => n.res) ? 'What came next' : 'Still to play') : 'Regular season complete' };
         });
-        base.mx = { a: side(A, true), b: side(B, false), weekLabel: proj ? 'Week ' + mw + ', projected' : 'Week ' + mw, shares, plays, summary, rows, ladder, impact,
+        base.mx = { a: LV ? sideL(A, true) : side(A, true), b: LV ? sideL(B, false) : side(B, false), weekLabel: LV ? 'Week ' + mw + ', live ' + new Date(LV.at).toTimeString().slice(0, 5) : proj ? 'Week ' + mw + ', projected' : 'Week ' + mw, shares, plays, summary, rows, ladder, impact,
           ladderTitle: proj ? 'Table if every projection holds' : 'Table after week ' + mw,
           impactNote: proj ? 'Every week ' + mw + ' game is settled by its projection. "If the result flips" reverses only this game.' : 'Standings after week ' + mw + ' with the move from the week before. "If the result flips" reruns the table with this game reversed.' };
       }
