@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="../../_runtime/open-from-disk.js" data-key="1f751162-c6b6-4c15-8347-722644f0546f"></script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,6 +35,84 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
 ::selection{background:var(--pink);color:var(--night)}
 h1,h2,h3{overflow-wrap:break-word;min-width:0}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* mobile (matches the script's narrow switch at 700px): tighter type and spacing, data first */
+@media (max-width:699px){
+.m-hdr{padding:12px 16px 14px !important;gap:10px 12px !important}
+.m-hdr-line{left:16px !important;right:16px !important}
+.m-brand{gap:12px !important}
+.m-brand-words{padding-right:42px !important;padding-bottom:8px !important}
+.m-road{font-size:17px !important}
+.m-glory{font-size:44px !important}
+.m-redraft{font-size:21px !important}
+.m-hdr-meta{width:100%;justify-content:space-between !important;gap:6px 12px !important}
+.m-snap{order:3;width:100%;font-size:12px !important}
+.m-select{font-size:16px !important;min-height:34px !important}
+.m-nav{flex-wrap:nowrap !important;overflow-x:auto;padding:8px 16px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.m-nav::-webkit-scrollbar,.m-scroll::-webkit-scrollbar{display:none}
+.m-tab{min-height:34px !important;padding:0 14px !important;font-size:14px !important}
+.m-scroll{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+.m-scroll>*{flex:none}
+.m-pill{min-height:34px !important;padding:0 14px !important;font-size:13px !important}
+.m-hero-in{padding:28px 16px 18px !important;gap:20px !important}
+.m-hero-h1{font-size:38px !important;max-width:none !important}
+.m-tick{padding:10px 16px !important;gap:8px !important}
+.m-tick>span{font-size:13px !important}
+.m-sec{padding:40px 16px !important;gap:18px !important}
+.m-sec2{padding:0 16px 48px !important;gap:16px !important}
+.m-htab{gap:12px !important;padding:10px !important}
+.m-htab-tx{gap:6px !important;padding:0 4px !important}
+.m-htab-st{flex-basis:100% !important;gap:8px !important}
+.m-race{grid-template-columns:26px minmax(0,1fr) 26px !important}
+.m-zones{font-size:9px !important;letter-spacing:0 !important}
+.m-zones>span{padding-left:4px !important}
+.m-flabel{height:22px !important;gap:4px !important;padding:0 8px 0 3px !important;font-size:11px !important}
+.m-banner{min-height:112px !important}
+.m-banner-in{padding:28px 16px 8px !important;gap:6px 16px !important}
+.m-content{padding:16px 16px 56px !important;gap:28px !important}
+.m-sh{padding-top:18px !important;gap:6px 16px !important;margin-top:8px !important}
+.m-h2{font-size:30px !important}
+.m-h3{font-size:24px !important}
+.m-card{padding:14px !important;gap:6px !important}
+.m-g2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+.m-sb{padding:14px 12px 12px !important;gap:6px !important}
+.m-proj{font-size:12px !important;gap:2px 8px !important}
+.m-pts{font-size:15px !important;min-width:0 !important}
+.m-slotrow{gap:0 8px !important;padding:10px 0 !important}
+.m-legend{font-size:12px !important;gap:6px 12px !important}
+.m-rankrow{grid-template-columns:minmax(0,1.5fr) 54px minmax(0,1fr) 34px !important;gap:8px !important;padding:10px 0 !important}
+.m-rankrow>span{font-size:13px !important}
+.m-wkrow{grid-template-columns:24px 26px minmax(0,1fr) 48px 48px 30px !important;gap:6px !important}
+.m-wkrow>span{font-size:13px !important}
+.m-luckrow{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr) 44px !important}
+.m-luckrow>span:first-child,.m-luckrow>span:last-child{font-size:13px !important}
+.m-posrow{grid-template-columns:92px minmax(0,1fr) !important;gap:8px !important}
+.m-posrow>span:first-child{font-size:13px !important}
+.m-posrow>span:last-child{height:22px !important}
+.m-posrow>span>span{font-size:10px !important;line-height:22px !important;padding:0 4px !important}
+.m-bump{overflow-x:auto;padding:12px 8px 8px !important}
+.m-mt32{margin-top:32px !important}
+.m-gap6{gap:6px !important}.m-gap8{gap:8px !important}.m-gap12{gap:12px !important}.m-gap28{gap:28px !important}.m-gap32{gap:32px !important}
+.m-htab-ph{flex:1 1 100% !important;min-height:56px !important;height:56px}
+.m-btn{min-height:38px !important;font-size:14px !important;padding:0 16px !important}
+.m-n24{font-size:24px !important}
+.m-fact{padding:7px 0 !important;gap:2px 12px !important}
+.m-fact>span:first-child{font-size:13px !important}
+.m-py6{padding-top:6px !important;padding-bottom:6px !important}
+.m-py9{padding:9px 14px !important}
+.m-g3{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+.m-kpi{padding:12px 10px !important;gap:4px !important;min-width:0}
+.m-row-card{grid-template-columns:22px minmax(0,1fr) auto !important;padding:10px 14px !important;gap:4px 10px !important}
+.m-row-card2{padding:10px 14px !important;gap:6px !important}
+.m-h22{height:22px !important}
+.m-spark{grid-column:1 / -1 !important;flex-wrap:nowrap !important;justify-content:space-between}
+.m-sq{width:14px !important;height:14px !important}
+.m-hide{display:none !important}
+.m-toast{left:12px !important;right:12px !important;bottom:calc(12px + env(safe-area-inset-bottom)) !important;width:auto !important;padding:14px 14px 14px 16px !important;gap:8px !important}
+.m-foot{padding:28px 16px calc(36px + env(safe-area-inset-bottom)) !important;gap:16px !important}
+.m-code{white-space:normal;overflow-wrap:anywhere}
+.m-f11{font-size:11px !important}.m-f12{font-size:12px !important}.m-f13{font-size:13px !important}.m-f14{font-size:14px !important}.m-f15{font-size:15px !important}.m-f16{font-size:16px !important}.m-f18{font-size:18px !important}.m-f22{font-size:22px !important}.m-f24{font-size:24px !important}
+.m-n28{font-size:28px !important}.m-n36{font-size:36px !important}.m-n40{font-size:40px !important}.m-n44{font-size:44px !important}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
@@ -46,20 +124,20 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 </div>
 
 <header style="background:var(--night)">
-  <div style="position:relative;max-width:1280px;margin:0 auto;padding:22px 24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px">
-    <a href="#/" aria-label="Road to Glory Redraft" style="display:flex;align-items:center;gap:18px;color:var(--cream);text-decoration:none;min-width:0;max-width:100%;border-radius:12px">
+  <div class="m-hdr" style="position:relative;max-width:1280px;margin:0 auto;padding:22px 24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px">
+    <a class="m-brand" href="#/" aria-label="Road to Glory Redraft" style="display:flex;align-items:center;gap:18px;color:var(--cream);text-decoration:none;min-width:0;max-width:100%;border-radius:12px">
       <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd04a%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ff8c42%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff4f9a%22%3E%3C%2Fstop%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22k%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230e0928%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232d1a6e%22%3E%3C%2Fstop%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22t%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20rx%3D%2218%22%3E%3C%2Frect%3E%3C%2FclipPath%3E%3Cmask%20id%3D%22m%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23fff%22%3E%3C%2Frect%3E%3Crect%20y%3D%2236%22%20width%3D%2272%22%20height%3D%221.4%22%3E%3C%2Frect%3E%3Crect%20y%3D%2239.2%22%20width%3D%2272%22%20height%3D%221.9%22%3E%3C%2Frect%3E%3Crect%20y%3D%2242.4%22%20width%3D%2272%22%20height%3D%222.4%22%3E%3C%2Frect%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url(%23t)%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22url(%23k)%22%3E%3C%2Frect%3E%3Cg%20mask%3D%22url(%23m)%22%3E%3Cg%20transform%3D%22rotate(-22%2036%2030)%22%3E%3Cpath%20d%3D%22M9%2030Q36%207%2063%2030Q36%2053%209%2030Z%22%20fill%3D%22url(%23s)%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18.5%2022.5Q20.5%2030%2018.5%2037.5M53.5%2022.5Q51.5%2030%2053.5%2037.5%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf4%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M27%2030H45M29.5%2027.6V32.4M33.5%2027.6V32.4M37.5%2027.6V32.4M41.5%2027.6V32.4%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf4%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fg%3E%3C%2Fg%3E%3Crect%20y%3D%2245%22%20width%3D%2272%22%20height%3D%2227%22%20fill%3D%22%230e0928%22%3E%3C%2Frect%3E%3Cpolygon%20points%3D%2233.6%2C45%2038.4%2C45%2064%2C72%208%2C72%22%20fill%3D%22%232d1a6e%22%3E%3C%2Fpolygon%3E%3Cpath%20d%3D%22M33.6%2045%208%2072M38.4%2045%2064%2072%22%20stroke%3D%22%23ff4f9a%22%20stroke-width%3D%221.6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M35.6%2049h.8l.6%205h-2zM35%2058.5h2l1%209h-4z%22%20fill%3D%22%23fffaf4%22%3E%3C%2Fpath%3E%3Crect%20y%3D%2244.2%22%20width%3D%2272%22%20height%3D%221.6%22%20fill%3D%22%23ff8c42%22%3E%3C%2Frect%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" style="display:block;flex:none;width:{{ markSize }};height:{{ markSize }};border-radius:20px;box-shadow:0 10px 30px -12px color-mix(in oklab,#ff4f9a 70%,transparent)">
-      <span style="position:relative;display:grid;line-height:.84;padding-right:clamp(64px,7vw,96px);padding-bottom:14px;min-width:0">
-        <span style="font:900 28px/1 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;color:#fffaf4;letter-spacing:.01em">Road to</span>
-        <span style="font:900 clamp(60px,8vw,96px)/.82 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;background:linear-gradient(180deg,#ffd04a 0%,#ff8c42 48%,#ff4f9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:break-word;min-width:0">Glory</span>
-        <span style="position:absolute;right:0;bottom:-4px;font:400 clamp(30px,3.6vw,42px)/1 'Yellowtail',cursive;color:#fffaf4;transform:rotate(-8deg);text-shadow:0 0 14px color-mix(in oklab,#ff4f9a 90%,transparent),0 0 2px #ff4f9a">Redraft</span>
+      <span class="m-brand-words" style="position:relative;display:grid;line-height:.84;padding-right:clamp(64px,7vw,96px);padding-bottom:14px;min-width:0">
+        <span class="m-road" style="font:900 28px/1 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;color:#fffaf4;letter-spacing:.01em">Road to</span>
+        <span class="m-glory" style="font:900 clamp(60px,8vw,96px)/.82 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;background:linear-gradient(180deg,#ffd04a 0%,#ff8c42 48%,#ff4f9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:break-word;min-width:0">Glory</span>
+        <span class="m-redraft" style="position:absolute;right:0;bottom:-4px;font:400 clamp(30px,3.6vw,42px)/1 'Yellowtail',cursive;color:#fffaf4;transform:rotate(-8deg);text-shadow:0 0 14px color-mix(in oklab,#ff4f9a 90%,transparent),0 0 2px #ff4f9a">Redraft</span>
       </span>
     </a>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 16px">
-    <span style="font:400 13px var(--body);color:var(--ink-2)">{{ snapLabel }}</span>
+    <div class="m-hdr-meta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 16px">
+    <span class="m-snap" style="font:400 13px var(--body);color:var(--ink-2)">{{ snapLabel }}</span>
     <label style="display:flex;align-items:center;gap:8px;font:500 13px var(--body);color:var(--ink-2)">Viewing
       <span style="position:relative;display:inline-flex">
-        <select aria-label="Team" value="{{ teamVal }}" onChange="{{ pickTeam }}" style="appearance:none;-webkit-appearance:none;min-height:36px;padding:0 34px 0 14px;border-radius:999px;border:2px solid var(--rule-strong);background:var(--night-2);color:var(--cream);font:600 14px var(--body);cursor:pointer;transition:border-color .15s" style-hover="border-color:var(--pink)">
+        <select class="m-select" aria-label="Team" value="{{ teamVal }}" onChange="{{ pickTeam }}" style="appearance:none;-webkit-appearance:none;min-height:36px;padding:0 34px 0 14px;border-radius:999px;border:2px solid var(--rule-strong);background:var(--night-2);color:var(--cream);font:600 14px var(--body);cursor:pointer;transition:border-color .15s" style-hover="border-color:var(--pink)">
           <sc-for list="{{ teamOpts }}" as="o" hint-placeholder-count="12"><option value="{{ o.v }}">{{ o.name }}</option></sc-for>
         </select>
         <span aria-hidden="true" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font:600 11px var(--body);color:var(--ink-2)">▼</span>
@@ -68,14 +146,14 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     <a href="#/uitleg" style="font:500 14px var(--body);color:var(--ink-2)" style-hover="color:var(--pink)">Glossary</a>
     
     </div>
-    <span aria-hidden="true" style="position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff4f9a,#ff8c42 55%,#ffd04a)"></span>
+    <span class="m-hdr-line" aria-hidden="true" style="position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff4f9a,#ff8c42 55%,#ffd04a)"></span>
   </div>
 </header>
 
 <nav style="position:sticky;top:0;z-index:30;background:var(--night);border-bottom:2px solid var(--rule)">
-  <div style="max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:6px">
+  <div class="m-nav" style="max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:6px">
     <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
-      <a href="{{ t.href }}" aria-current="{{ t.current }}" style="flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};font:700 15px var(--body);text-decoration:none;white-space:nowrap;transition:border-color .15s,transform .15s" style-hover="border-color:var(--pink);color:{{ t.hoverFg }}" style-active="transform:scale(.95)">{{ t.label }}</a>
+      <a class="m-tab" href="{{ t.href }}" aria-current="{{ t.current }}" style="flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};font:700 15px var(--body);text-decoration:none;white-space:nowrap;transition:border-color .15s,transform .15s" style-hover="border-color:var(--pink);color:{{ t.hoverFg }}" style-active="transform:scale(.95)">{{ t.label }}</a>
     </sc-for>
   </div>
 </nav>
@@ -88,22 +166,22 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
       <img src="photos/arena.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.1);display:block">
     </div>
     <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,var(--scrim-2) 0%,var(--scrim) 55%,var(--night) 100%)"></div>
-    <div style="position:relative;width:100%;max-width:1280px;margin:0 auto;padding:clamp(40px,7vh,80px) 24px 32px;display:flex;flex-direction:column;gap:clamp(24px,4vh,40px)">
-      <div style="min-width:0;display:flex;flex-direction:column;gap:22px">
-        <h1 style="margin:0;font:800 clamp(44px,min(6.4vw,10vh),96px)/0.88 var(--display);font-stretch:64%;text-transform:uppercase;max-width:16ch">Twelve managers. Six playoff spots. One trophy.</h1>
-        <p style="margin:0;font:400 clamp(18px,1.6vw,21px)/1.45 var(--body);color:var(--ink-2);max-width:40ch">Every score, every lineup call and every lucky break in the league, tracked week by week.</p>
+    <div class="m-hero-in" style="position:relative;width:100%;max-width:1280px;margin:0 auto;padding:clamp(40px,7vh,80px) 24px 32px;display:flex;flex-direction:column;gap:clamp(24px,4vh,40px)">
+      <div class="m-gap12" style="min-width:0;display:flex;flex-direction:column;gap:22px">
+        <h1 class="m-hero-h1" style="margin:0;font:800 clamp(44px,min(6.4vw,10vh),96px)/0.88 var(--display);font-stretch:64%;text-transform:uppercase;max-width:16ch">Twelve managers. Six playoff spots. One trophy.</h1>
+        <p class="m-f15" style="margin:0;font:400 clamp(18px,1.6vw,21px)/1.45 var(--body);color:var(--ink-2);max-width:40ch">Every score, every lineup call and every lucky break in the league, tracked week by week.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+      <div class="m-g2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
         <sc-for list="{{ heroBoxes }}" as="f" hint-placeholder-count="4">
-          <div style="border-radius:20px;background:{{ f.bg }};color:var(--night);padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;min-width:0">
-            <span style="font:700 13px var(--body);text-transform:uppercase;letter-spacing:0.04em">{{ f.label }}</span>
-            <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.team }}</span>
+          <div class="m-card" style="border-radius:20px;background:{{ f.bg }};color:var(--night);padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;min-width:0">
+            <span class="m-f11" style="font:700 13px var(--body);text-transform:uppercase;letter-spacing:0.04em">{{ f.label }}</span>
+            <span class="m-f14" style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.team }}</span>
             <span style="padding-top:6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px">
-              <span style="font:800 clamp(48px,5vw,64px)/0.9 var(--display);font-stretch:62%">{{ f.value }}</span>
-              <span style="font:700 15px/1.2 var(--body)">{{ f.unit }}</span>
+              <span class="m-n36" style="font:800 clamp(48px,5vw,64px)/0.9 var(--display);font-stretch:62%">{{ f.value }}</span>
+              <span class="m-f13" style="font:700 15px/1.2 var(--body)">{{ f.unit }}</span>
             </span>
-            <sc-if value="{{ f.sub }}" hint-placeholder-val="{{ true }}"><span style="font:500 14px/1.35 var(--body)">{{ f.sub }}</span></sc-if>
-            <span style="display:flex;flex-direction:column;gap:1px;font:500 13px/1.4 var(--body)">
+            <sc-if value="{{ f.sub }}" hint-placeholder-val="{{ true }}"><span class="m-f12" style="font:500 14px/1.35 var(--body)">{{ f.sub }}</span></sc-if>
+            <span class="m-f12" style="display:flex;flex-direction:column;gap:1px;font:500 13px/1.4 var(--body)">
               <sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="0">
                 <span style="display:flex;justify-content:space-between;gap:6px;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span><span style="font:600 12px var(--code)">{{ c.odds }}</span></span>
               </sc-for>
@@ -117,7 +195,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
   <div aria-label="Latest results" style="overflow:hidden;border-bottom:2px solid var(--rule);background:var(--night-2)">
     <div style="display:flex;width:max-content;animation:ticker 48s linear infinite">
       <sc-for list="{{ tickerLoop }}" as="m" hint-placeholder-count="12">
-        <div style="display:flex;align-items:baseline;gap:12px;padding:16px 28px;border-right:2px solid var(--rule);white-space:nowrap">
+        <div class="m-tick" style="display:flex;align-items:baseline;gap:12px;padding:16px 28px;border-right:2px solid var(--rule);white-space:nowrap">
           <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--night-3);font:600 12px var(--code);color:var(--cream)">{{ m.wr }}</span>
           <span style="font:600 15px var(--body)">{{ m.w }}</span>
           <span style="font:400 12px var(--code);color:var(--ink-2)">{{ m.wrec }}</span>
@@ -131,23 +209,23 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </div>
   </div>
 
-  <section style="max-width:1280px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:40px">
-    <h2 style="margin:0;font:800 clamp(40px,5vw,72px)/0.9 var(--display);font-stretch:80%">Five ways in.</h2>
+  <section class="m-sec" style="max-width:1280px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:40px">
+    <h2 class="m-h2" style="margin:0;font:800 clamp(40px,5vw,72px)/0.9 var(--display);font-stretch:80%">Five ways in.</h2>
     <div style="display:flex;flex-direction:column;gap:12px">
       <sc-for list="{{ homeTabs }}" as="h" hint-placeholder-count="5">
-        <a href="{{ h.href }}" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:20px;padding:14px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);color:var(--cream);text-decoration:none;transition:background-color .2s,border-color .2s" style-hover="background:var(--night-3);border-color:var(--pink);color:var(--cream)" style-active="background:var(--violet)">
-          <span aria-hidden="true" style="flex:0 0 150px;min-height:150px;border-radius:20px;background-image:{{ h.photo }};background-size:cover;background-position:{{ h.photoPos }};filter:grayscale(1) contrast(1.1)"></span>
-          <span style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:8px 4px">
+        <a class="m-htab" href="{{ h.href }}" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:20px;padding:14px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);color:var(--cream);text-decoration:none;transition:background-color .2s,border-color .2s" style-hover="background:var(--night-3);border-color:var(--pink);color:var(--cream)" style-active="background:var(--violet)">
+          <span class="m-htab-ph" aria-hidden="true" style="flex:0 0 150px;min-height:150px;border-radius:20px;background-image:{{ h.photo }};background-size:cover;background-position:{{ h.photoPos }};filter:grayscale(1) contrast(1.1)"></span>
+          <span class="m-htab-tx" style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:8px 4px">
             <span style="font:600 13px var(--code);color:var(--ink-2)">{{ h.num }}</span>
-            <span style="font:800 clamp(26px,2.6vw,34px)/1 var(--display);font-stretch:80%">{{ h.label }}</span>
-            <span style="font:400 15px/1.45 var(--body);color:var(--ink-2);max-width:40ch">{{ h.gloss }}</span>
+            <span class="m-f24" style="font:800 clamp(26px,2.6vw,34px)/1 var(--display);font-stretch:80%">{{ h.label }}</span>
+            <span class="m-f14" style="font:400 15px/1.45 var(--body);color:var(--ink-2);max-width:40ch">{{ h.gloss }}</span>
           </span>
-          <span style="flex:1.4 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <span class="m-htab-st" style="flex:1.4 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
             <sc-for list="{{ h.stats }}" as="s" hint-placeholder-count="2">
-              <span style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:20px;background:var(--night);border:2px solid var(--rule);min-width:0">
-                <span style="font:700 12px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)">{{ s.label }}</span>
-                <span style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.team }}</span>
-                <span style="margin-top:auto;padding-top:4px;font:800 40px/0.9 var(--display);font-stretch:62%;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.value }}</span>
+              <span class="m-card" style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:20px;background:var(--night);border:2px solid var(--rule);min-width:0">
+                <span class="m-f11" style="font:700 12px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)">{{ s.label }}</span>
+                <span class="m-f13" style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.team }}</span>
+                <span class="m-n28" style="margin-top:auto;padding-top:4px;font:800 40px/0.9 var(--display);font-stretch:62%;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.value }}</span>
               </span>
             </sc-for>
           </span>
@@ -156,53 +234,53 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </div>
   </section>
 
-  <section style="max-width:1280px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:28px">
+  <section class="m-sec2" style="max-width:1280px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:28px">
     <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between">
-      <h2 style="margin:0;font:800 clamp(40px,5vw,72px)/0.9 var(--display);font-stretch:80%;max-width:16ch">The race to the end zone.</h2>
-      <p style="margin:0;font:400 17px/1.45 var(--body);color:var(--ink-2);max-width:36ch">10,000 simulations of the rest of the regular season and the playoff bracket. Each team is placed by how far it gets on average: from the consolidation bracket through the playoffs, the semifinal and the final, to the end zone, where one team takes all the glory.</p>
+      <h2 class="m-h2" style="margin:0;font:800 clamp(40px,5vw,72px)/0.9 var(--display);font-stretch:80%;max-width:16ch">The race to the end zone.</h2>
+      <p class="m-f14" style="margin:0;font:400 17px/1.45 var(--body);color:var(--ink-2);max-width:36ch">10,000 simulations of the rest of the regular season and the playoff bracket. Each team is placed by how far it gets on average: from the consolidation bracket through the playoffs, the semifinal and the final, to the end zone, where one team takes all the glory.</p>
     </div>
-    <div style="display:grid;grid-template-columns:clamp(44px,7%,88px) minmax(0,1fr) clamp(44px,7%,88px);border:2px solid var(--cream);border-radius:20px;overflow:hidden">
+    <div class="m-race" style="display:grid;grid-template-columns:clamp(44px,7%,88px) minmax(0,1fr) clamp(44px,7%,88px);border:2px solid var(--cream);border-radius:20px;overflow:hidden">
       <div style="background:var(--violet);display:flex;align-items:center;justify-content:center;border-right:2px solid var(--cream)">
-        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font:800 clamp(22px,2.6vw,40px)/1 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--ink-2)">Road to</span>
+        <span class="m-f16" style="writing-mode:vertical-rl;transform:rotate(180deg);font:800 clamp(22px,2.6vw,40px)/1 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--ink-2)">Road to</span>
       </div>
       <div style="position:relative;padding:48px 0 40px;background:var(--night-2)">
         <div aria-hidden="true" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
           <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4"><span style="background:{{ z.bg }}"></span></sc-for>
         </div>
         <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),var(--rule-strong) calc(25% - 2px) 25%),repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),var(--rule) calc(5% - 1px) 5%)"></div>
-        <div aria-hidden="true" style="position:absolute;left:0;right:0;top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font:700 12px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--cream)">
+        <div class="m-zones" aria-hidden="true" style="position:absolute;left:0;right:0;top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font:700 12px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--cream)">
           <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4"><span style="padding-left:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.name }}</span></sc-for>
         </div>
         <div style="position:relative;display:flex;flex-direction:column;gap:6px">
           <sc-for list="{{ fieldTeams }}" as="f" hint-placeholder-count="12">
             <div style="position:relative;height:26px">
               <span title="{{ f.title }}" style="position:absolute;left:{{ f.x }};top:7px;width:12px;height:12px;margin-left:-6px;border-radius:999px;background:{{ f.bg }};box-shadow:{{ f.ring }};transform:scale({{ f.scale }});opacity:{{ f.op }};transition:transform .7s cubic-bezier(.2,.8,.2,1) {{ f.delay }},opacity .5s {{ f.delay }}">
-                <span style="position:absolute;top:50%;{{ f.side }}:calc(100% + 8px);transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 4px;border-radius:999px;background:{{ f.bg }};color:var(--night);font:700 12px var(--body);white-space:nowrap">
+                <span class="m-flabel" style="position:absolute;top:50%;{{ f.side }}:calc(100% + 8px);transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 4px;border-radius:999px;background:{{ f.bg }};color:var(--night);font:700 12px var(--body);white-space:nowrap">
                   <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;background:var(--night);color:var(--cream);font:600 10px var(--code)">{{ f.rank }}</span>{{ f.name }}<span style="font:600 11px var(--code)">{{ f.champ }}</span>
-                  <sc-if value="{{ f.tag }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:999px;background:var(--night);color:var(--cream);font:700 10px var(--body);text-transform:uppercase;letter-spacing:0.04em">{{ f.tag }}</span></sc-if>
+                  <sc-if value="{{ f.tag }}" hint-placeholder-val="{{ false }}"><span class="m-hide" style="display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:999px;background:var(--night);color:var(--cream);font:700 10px var(--body);text-transform:uppercase;letter-spacing:0.04em">{{ f.tag }}</span></sc-if>
                 </span>
               </span>
             </div>
           </sc-for>
         </div>
-        <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font:400 11px var(--code);color:var(--ink-2)">
+        <div class="m-zones" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font:400 11px var(--code);color:var(--ink-2)">
           <sc-for list="{{ zones }}" as="z" hint-placeholder-count="4"><span style="padding-left:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.sub }}</span></sc-for>
         </div>
       </div>
       <div style="background:var(--good);display:flex;align-items:center;justify-content:center;border-left:2px solid var(--cream)">
-        <span style="writing-mode:vertical-rl;font:800 clamp(22px,2.6vw,40px)/1 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--night)">Glory</span>
+        <span class="m-f16" style="writing-mode:vertical-rl;font:800 clamp(22px,2.6vw,40px)/1 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--night)">Glory</span>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:{{ notesCols }};gap:12px">
       <sc-for list="{{ fieldNotes }}" as="n" hint-placeholder-count="5">
-        <div style="display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+        <div class="m-card" style="display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
           <span style="align-self:flex-start;display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:var(--cream);color:var(--night);font:700 11px var(--body);text-transform:uppercase;letter-spacing:0.04em">{{ n.tag }}</span>
-          <span style="font:600 16px var(--body)">{{ n.who }}</span>
-          <sc-if value="{{ n.hasValue }}" hint-placeholder-val="{{ true }}"><span style="font:800 44px/0.9 var(--display);font-stretch:62%;overflow-wrap:anywhere">{{ n.value }}</span></sc-if>
+          <span class="m-f15" style="font:600 16px var(--body)">{{ n.who }}</span>
+          <sc-if value="{{ n.hasValue }}" hint-placeholder-val="{{ true }}"><span class="m-n36" style="font:800 44px/0.9 var(--display);font-stretch:62%;overflow-wrap:anywhere">{{ n.value }}</span></sc-if>
           <sc-if value="{{ n.hasRows }}" hint-placeholder-val="{{ false }}"><span style="display:flex;flex-direction:column;gap:2px">
             <sc-for list="{{ n.rows }}" as="r" hint-placeholder-count="2"><span style="display:flex;justify-content:space-between;gap:8px;font:600 14px var(--body)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font:600 14px var(--code)">{{ r.v }}</span></span></sc-for>
           </span></sc-if>
-          <span style="font:400 14px/1.45 var(--body);color:var(--ink-2);text-wrap:pretty">{{ n.why }}</span>
+          <span class="m-f13" style="font:400 14px/1.45 var(--body);color:var(--ink-2);text-wrap:pretty">{{ n.why }}</span>
         </div>
       </sc-for>
     </div>
@@ -213,45 +291,45 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 </sc-if>
 
 <sc-if value="{{ isPage }}" hint-placeholder-val="{{ false }}">
-  <div style="position:relative;overflow:hidden;min-height:180px;display:flex;align-items:flex-end">
+  <div class="m-banner" style="position:relative;overflow:hidden;min-height:180px;display:flex;align-items:flex-end">
     <div aria-hidden="true" style="position:absolute;inset:-20% 0 0 0;transform:translateY({{ bannerShift }}) scale(1.06)">
       <div style="width:100%;height:100%;background-image:{{ pagePhoto }};background-size:cover;background-position:{{ pagePhotoPos }};filter:grayscale(1) contrast(1.12)"></div>
     </div>
     <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,var(--scrim-2) 0%,var(--scrim) 50%,var(--night) 100%)"></div>
-    <div style="position:relative;width:100%;max-width:1280px;margin:0 auto;padding:48px 24px 12px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between">
+    <div class="m-banner-in" style="position:relative;width:100%;max-width:1280px;margin:0 auto;padding:48px 24px 12px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between">
       <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
         <span style="font:600 13px var(--code);color:var(--ink-2)">{{ pageNum }}</span>
-        <h1 style="margin:0;font:800 clamp(40px,5vw,72px)/0.9 var(--display);font-stretch:64%;text-transform:uppercase">{{ pageTitle }}</h1>
+        <h1 class="m-n36" style="margin:0;font:800 clamp(40px,5vw,72px)/0.9 var(--display);font-stretch:64%;text-transform:uppercase">{{ pageTitle }}</h1>
       </div>
-      <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--cream);max-width:46ch">{{ pageSub }}</p>
+      <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--cream);max-width:46ch">{{ pageSub }}</p>
     </div>
   </div>
-  <div style="max-width:1280px;margin:0 auto;padding:24px 24px 96px;display:flex;flex-direction:column;gap:40px">
+  <div class="m-content" style="max-width:1280px;margin:0 auto;padding:24px 24px 96px;display:flex;flex-direction:column;gap:40px">
 
     <sc-if value="{{ hasJumps }}" hint-placeholder-val="{{ false }}">
-      <div role="group" aria-label="On this page" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-        <span style="font:500 14px var(--body);color:var(--ink-2);margin-right:4px">On this page</span>
+      <div class="m-gap6" role="group" aria-label="On this page" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <span class="m-f13" style="font:500 14px var(--body);color:var(--ink-2);margin-right:4px">On this page</span>
         <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="2">
-          <button onClick="{{ j.go }}" style="min-height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--cream);background:transparent;color:var(--cream);font:700 14px var(--body);cursor:pointer;transition:background-color .15s,color .15s,transform .15s" style-hover="background:var(--cream);color:var(--night)" style-active="transform:scale(.95)">{{ j.label }}</button>
+          <button class="m-pill" onClick="{{ j.go }}" style="min-height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--cream);background:transparent;color:var(--cream);font:700 14px var(--body);cursor:pointer;transition:background-color .15s,color .15s,transform .15s" style-hover="background:var(--cream);color:var(--night)" style-active="transform:scale(.95)">{{ j.label }}</button>
         </sc-for>
       </div>
     </sc-if>
 
 
     <sc-if value="{{ isMatchup }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;flex-direction:column;gap:56px">
+      <div class="m-gap32" style="display:flex;flex-direction:column;gap:56px">
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
             <button onClick="{{ mwPrev }}" aria-label="Previous week" style="width:40px;height:40px;border-radius:999px;border:2px solid var(--rule-strong);background:transparent;color:var(--cream);font:700 16px var(--body);cursor:pointer;opacity:{{ mwPrevOp }};transition:border-color .15s" style-hover="border-color:var(--pink)" style-active="transform:scale(.94)">‹</button>
             <span style="position:relative;display:inline-flex">
-              <select aria-label="Week" value="{{ mwVal }}" onChange="{{ pickMw }}" style="appearance:none;-webkit-appearance:none;min-height:40px;padding:0 36px 0 18px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:var(--night);font:700 15px var(--body);cursor:pointer">
+              <select class="m-select" aria-label="Week" value="{{ mwVal }}" onChange="{{ pickMw }}" style="appearance:none;-webkit-appearance:none;min-height:40px;padding:0 36px 0 18px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:var(--night);font:700 15px var(--body);cursor:pointer">
                 <sc-for list="{{ mwOpts }}" as="o" hint-placeholder-count="12"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
               </select>
               <span aria-hidden="true" style="position:absolute;right:15px;top:50%;transform:translateY(-50%);pointer-events:none;font:600 11px var(--body);color:var(--night)">▼</span>
             </span>
             <button onClick="{{ mwNext }}" aria-label="Next week" style="width:40px;height:40px;border-radius:999px;border:2px solid var(--rule-strong);background:transparent;color:var(--cream);font:700 16px var(--body);cursor:pointer;opacity:{{ mwNextOp }};transition:border-color .15s" style-hover="border-color:var(--pink)" style-active="transform:scale(.94)">›</button>
           </div>
-          <div role="group" aria-label="Choose a game" style="display:flex;flex-wrap:wrap;gap:6px">
+          <div class="m-scroll" role="group" aria-label="Choose a game" style="display:flex;flex-wrap:wrap;gap:6px">
             <sc-for list="{{ mGames }}" as="g" hint-placeholder-count="6">
               <button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;border:2px solid {{ g.border }};background:{{ g.bg }};color:{{ g.fg }};font:500 13px var(--body);cursor:pointer;white-space:nowrap;transition:border-color .15s" style-hover="border-color:var(--pink)" style-active="transform:scale(.96)"><span style="font-weight:700">{{ g.a }}</span><span style="font:600 12px var(--code)">{{ g.as }}–{{ g.bs }}</span><span>{{ g.b }}</span></button>
             </sc-for>
@@ -261,42 +339,42 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 
         <div style="display:flex;flex-direction:column;border:2px solid var(--cream);border-radius:20px;overflow:hidden">
           <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)">
-            <div style="padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                <span style="flex:none;width:12px;height:12px;border-radius:999px;background:var(--side-a)"></span>
+            <div class="m-sb" style="padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+              <div class="m-gap6" style="display:flex;align-items:center;gap:10px;min-width:0">
+                <span class="m-hide" style="flex:none;width:12px;height:12px;border-radius:999px;background:var(--side-a)"></span>
                 <span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:{{ mx.a.resBg }};color:{{ mx.a.resFg }};font:700 13px var(--body)">{{ mx.a.res }}</span>
-                <span style="font:800 clamp(24px,2.6vw,36px)/1 var(--display);font-stretch:66%;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ mx.a.name }}</span>
+                <span class="m-f18" style="font:800 clamp(24px,2.6vw,36px)/1 var(--display);font-stretch:66%;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ mx.a.name }}</span>
               </div>
-              <span style="font:800 clamp(64px,9vw,128px)/0.85 var(--display);font-stretch:62%;color:{{ mx.a.scoreColor }}">{{ mx.a.score }}</span>
-              <span style="display:flex;flex-wrap:wrap;gap:6px 14px;font:500 15px var(--body);color:var(--ink-2)"><span>{{ mx.a.projLine }}</span><span style="font-family:var(--code);font-weight:600;color:{{ mx.a.deltaColor }}">{{ mx.a.delta }}</span></span>
+              <span class="m-n44" style="font:800 clamp(64px,9vw,128px)/0.85 var(--display);font-stretch:62%;color:{{ mx.a.scoreColor }}">{{ mx.a.score }}</span>
+              <span class="m-proj" style="display:flex;flex-wrap:wrap;gap:6px 14px;font:500 15px var(--body);color:var(--ink-2)"><span>{{ mx.a.projLine }}</span><span style="font-family:var(--code);font-weight:600;color:{{ mx.a.deltaColor }}">{{ mx.a.delta }}</span></span>
             </div>
             <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 clamp(8px,2vw,24px);border-left:2px solid var(--rule);border-right:2px solid var(--rule)">
-              <span style="font:800 28px/1 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--ink-2)">vs</span>
-              <span style="font:500 13px var(--code);color:var(--ink-2);white-space:nowrap">{{ mx.weekLabel }}</span>
+              <span class="m-f18" style="font:800 28px/1 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--ink-2)">vs</span>
+              <span class="m-hide" style="font:500 13px var(--code);color:var(--ink-2);white-space:nowrap">{{ mx.weekLabel }}</span>
             </div>
-            <div style="padding:24px 24px 20px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:10px;min-width:0">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0;max-width:100%">
-                <span style="font:800 clamp(24px,2.6vw,36px)/1 var(--display);font-stretch:66%;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ mx.b.name }}</span>
+            <div class="m-sb" style="padding:24px 24px 20px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:10px;min-width:0">
+              <div class="m-gap6" style="display:flex;align-items:center;gap:10px;min-width:0;max-width:100%">
+                <span class="m-f18" style="font:800 clamp(24px,2.6vw,36px)/1 var(--display);font-stretch:66%;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ mx.b.name }}</span>
                 <span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:{{ mx.b.resBg }};color:{{ mx.b.resFg }};font:700 13px var(--body)">{{ mx.b.res }}</span>
-                <span style="flex:none;width:12px;height:12px;border-radius:999px;background:var(--side-b)"></span>
+                <span class="m-hide" style="flex:none;width:12px;height:12px;border-radius:999px;background:var(--side-b)"></span>
               </div>
-              <span style="font:800 clamp(64px,9vw,128px)/0.85 var(--display);font-stretch:62%;color:{{ mx.b.scoreColor }}">{{ mx.b.score }}</span>
-              <span style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 14px;font:500 15px var(--body);color:var(--ink-2)"><span style="font-family:var(--code);font-weight:600;color:{{ mx.b.deltaColor }}">{{ mx.b.delta }}</span><span>{{ mx.b.projLine }}</span></span>
+              <span class="m-n44" style="font:800 clamp(64px,9vw,128px)/0.85 var(--display);font-stretch:62%;color:{{ mx.b.scoreColor }}">{{ mx.b.score }}</span>
+              <span class="m-proj" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 14px;font:500 15px var(--body);color:var(--ink-2)"><span style="font-family:var(--code);font-weight:600;color:{{ mx.b.deltaColor }}">{{ mx.b.delta }}</span><span>{{ mx.b.projLine }}</span></span>
             </div>
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:20px">
-          <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;border-top:2px solid var(--cream)">
-            <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Key plays</h2>
-            <p style="margin:0;font:500 clamp(18px,1.6vw,22px)/1.4 var(--body);max-width:44ch;text-wrap:pretty">{{ mx.summary }}</p>
+          <div class="m-sh" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;border-top:2px solid var(--cream)">
+            <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Key plays</h2>
+            <p class="m-f15" style="margin:0;font:500 clamp(18px,1.6vw,22px)/1.4 var(--body);max-width:44ch;text-wrap:pretty">{{ mx.summary }}</p>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+          <div class="m-g2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
             <sc-for list="{{ mx.plays }}" as="h" hint-placeholder-count="5">
-              <div style="padding:18px 18px 22px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:8px">
+              <div class="m-card" style="padding:18px 18px 22px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:8px">
                 <span style="display:flex;align-items:center;gap:8px;font:700 12px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)"><span style="flex:none;width:10px;height:10px;border-radius:999px;background:{{ h.side }}"></span>{{ h.label }}</span>
-                <span style="font:800 52px/0.9 var(--display);font-stretch:64%;color:{{ h.color }}">{{ h.value }}</span>
-                <span style="display:flex;align-items:center;gap:10px;font:600 16px var(--body)"><span style="position:relative;flex:none;width:40px;height:40px;border-radius:999px;overflow:hidden;background:var(--night-3);border:2px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;font:700 12px var(--body);color:var(--ink-2)">{{ h.ph.ini }}<span style="position:absolute;inset:0;background-image:{{ h.ph.img }};background-size:{{ h.ph.fit }};background-position:center 25%;background-repeat:no-repeat"></span></span><span style="min-width:0">{{ h.who }}</span></span>
+                <span class="m-n36" style="font:800 52px/0.9 var(--display);font-stretch:64%;color:{{ h.color }}">{{ h.value }}</span>
+                <span class="m-f14" style="display:flex;align-items:center;gap:10px;font:600 16px var(--body)"><span style="position:relative;flex:none;width:40px;height:40px;border-radius:999px;overflow:hidden;background:var(--night-3);border:2px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;font:700 12px var(--body);color:var(--ink-2)">{{ h.ph.ini }}<span style="position:absolute;inset:0;background-image:{{ h.ph.img }};background-size:{{ h.ph.fit }};background-position:center 25%;background-repeat:no-repeat"></span></span><span style="min-width:0">{{ h.who }}</span></span>
                 <span style="font:400 14px/1.4 var(--body);color:var(--ink-2)">{{ h.sub }}</span>
               </div>
             </sc-for>
@@ -304,23 +382,23 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
         </div>
 
         <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;border-top:2px solid var(--cream)">
-            <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Slot by slot</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--body);color:var(--ink-2)">
+          <div class="m-sh" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;border-top:2px solid var(--cream)">
+            <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Slot by slot</h2>
+            <div class="m-legend" style="display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--body);color:var(--ink-2)">
               <sc-for list="{{ tierKey }}" as="k" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:999px;background:{{ k.color }}"></span>{{ k.label }}</span></sc-for>
               <span style="display:flex;align-items:center;gap:6px"><span style="width:3px;height:14px;background:var(--cream)"></span>Projection</span>
             </div>
           </div>
           <sc-for list="{{ mx.rows }}" as="r" hint-placeholder-count="10">
-            <div style="display:grid;grid-template-columns:{{ slotCols }};gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)">
+            <div class="m-slotrow" style="display:grid;grid-template-columns:{{ slotCols }};gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)">
               <span style="position:relative;flex:none;width:48px;height:48px;border-radius:999px;overflow:hidden;background:var(--night-3);border:2px solid var(--rule);display:{{ avDisplay }};align-items:center;justify-content:center;font:700 14px var(--body);color:var(--ink-2)">{{ r.a.ini }}<span style="position:absolute;inset:0;background-image:{{ r.a.img }};background-size:{{ r.a.fit }};background-position:center 25%;background-repeat:no-repeat"></span></span>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0;text-align:right">
-                <div style="display:flex;align-items:baseline;justify-content:flex-end;gap:12px;width:100%;min-width:0">
-                  <span style="font:400 13px var(--code);color:{{ r.a.dColor }}">{{ r.a.delta }}</span>
-                  <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{ r.a.name }}</span>
-                  <span style="font:700 18px var(--code);min-width:48px;color:{{ r.a.ptsColor }}">{{ r.a.pts }}</span>
+                <div class="m-gap8" style="display:flex;align-items:baseline;justify-content:flex-end;gap:12px;width:100%;min-width:0">
+                  <span class="m-hide" style="font:400 13px var(--code);color:{{ r.a.dColor }}">{{ r.a.delta }}</span>
+                  <span class="m-f14" style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{ r.a.name }}</span>
+                  <span class="m-pts" style="font:700 18px var(--code);min-width:48px;color:{{ r.a.ptsColor }}">{{ r.a.pts }}</span>
                 </div>
-                <span style="font:400 13px var(--body);color:var(--ink-2)"><span style="font:700 12px var(--code);color:{{ r.a.posColor }}">{{ r.a.pos }}</span> {{ r.a.meta }}</span>
+                <span class="m-f11" style="font:400 13px var(--body);color:var(--ink-2)"><span style="font:700 12px var(--code);color:{{ r.a.posColor }}">{{ r.a.pos }}</span> {{ r.a.meta }}</span>
                 <span style="position:relative;display:flex;justify-content:flex-end;width:100%;height:8px;background:var(--night-3);border-radius:999px">
                   <span style="width:{{ r.a.w }};height:100%;background:{{ r.a.fill }};border-radius:999px;transform-origin:right;transform:scaleX({{ r.grow }});transition:transform .7s cubic-bezier(.2,.8,.2,1) {{ r.delay }}"></span>
                   <span style="position:absolute;top:-4px;right:{{ r.a.tick }};width:3px;height:16px;background:var(--cream)"></span>
@@ -328,12 +406,12 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
               </div>
               <span style="justify-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:26px;padding:0 8px;border-radius:999px;background:{{ r.slotBg }};color:{{ r.slotFg }};font:700 12px var(--code)">{{ r.slot }}</span>
               <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0">
-                <div style="display:flex;align-items:baseline;gap:12px;width:100%;min-width:0">
-                  <span style="font:700 18px var(--code);min-width:48px;color:{{ r.b.ptsColor }}">{{ r.b.pts }}</span>
-                  <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{ r.b.name }}</span>
-                  <span style="font:400 13px var(--code);color:{{ r.b.dColor }}">{{ r.b.delta }}</span>
+                <div class="m-gap8" style="display:flex;align-items:baseline;gap:12px;width:100%;min-width:0">
+                  <span class="m-pts" style="font:700 18px var(--code);min-width:48px;color:{{ r.b.ptsColor }}">{{ r.b.pts }}</span>
+                  <span class="m-f14" style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{ r.b.name }}</span>
+                  <span class="m-hide" style="font:400 13px var(--code);color:{{ r.b.dColor }}">{{ r.b.delta }}</span>
                 </div>
-                <span style="font:400 13px var(--body);color:var(--ink-2)"><span style="font:700 12px var(--code);color:{{ r.b.posColor }}">{{ r.b.pos }}</span> {{ r.b.meta }}</span>
+                <span class="m-f11" style="font:400 13px var(--body);color:var(--ink-2)"><span style="font:700 12px var(--code);color:{{ r.b.posColor }}">{{ r.b.pos }}</span> {{ r.b.meta }}</span>
                 <span style="position:relative;display:flex;width:100%;height:8px;background:var(--night-3);border-radius:999px">
                   <span style="width:{{ r.b.w }};height:100%;background:{{ r.b.fill }};border-radius:999px;transform-origin:left;transform:scaleX({{ r.grow }});transition:transform .7s cubic-bezier(.2,.8,.2,1) {{ r.delay }}"></span>
                   <span style="position:absolute;top:-4px;left:{{ r.b.tick }};width:3px;height:16px;background:var(--cream)"></span>
@@ -345,14 +423,14 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
         </div>
 
         <sc-if value="{{ wk.played }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:16px;padding-top:28px;border-top:2px solid var(--rule)">
-            <h2 style="margin:0;font:800 clamp(30px,3.4vw,44px)/1 var(--display);font-stretch:80%">Around the league, week {{ mwLabelNum }}</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+          <div class="m-sh" style="display:flex;flex-direction:column;gap:16px;padding-top:28px;border-top:2px solid var(--rule)">
+            <h2 class="m-h3" style="margin:0;font:800 clamp(30px,3.4vw,44px)/1 var(--display);font-stretch:80%">Around the league, week {{ mwLabelNum }}</h2>
+            <div class="m-g2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
               <sc-for list="{{ wk.highlights }}" as="h" hint-placeholder-count="5">
-                <div style="padding:18px 18px 22px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:8px">
-                  <span style="font:700 13px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)">{{ h.label }}</span>
-                  <span style="font:600 16px var(--body)">{{ h.who }}</span>
-                  <span style="font:800 52px/0.9 var(--display);font-stretch:64%;color:{{ h.color }}">{{ h.value }}</span>
+                <div class="m-card" style="padding:18px 18px 22px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:8px">
+                  <span class="m-f11" style="font:700 13px var(--body);text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)">{{ h.label }}</span>
+                  <span class="m-f14" style="font:600 16px var(--body)">{{ h.who }}</span>
+                  <span class="m-n36" style="font:800 52px/0.9 var(--display);font-stretch:64%;color:{{ h.color }}">{{ h.value }}</span>
                   <span style="font:400 14px var(--body);color:var(--ink-2)">{{ h.sub }}</span>
                 </div>
               </sc-for>
@@ -361,20 +439,20 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
         </sc-if>
 
         <div style="display:flex;flex-direction:column;gap:24px">
-          <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;border-top:2px solid var(--cream)">
-            <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">What it changes</h2>
+          <div class="m-sh" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;border-top:2px solid var(--cream)">
+            <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">What it changes</h2>
             <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:44ch">
-              <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2)">{{ mx.impactNote }}</p>
+              <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2)">{{ mx.impactNote }}</p>
               <a href="#/geluk" style="font:600 15px var(--body);color:var(--cream)">More what-ifs: true wins, under Luck</a>
             </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <div class="m-gap28" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
             <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column">
               <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 56px 56px;gap:10px;padding:8px 0;border-bottom:2px solid var(--rule);font:500 13px var(--body);color:var(--ink-2)">
                 <span>#</span><span>{{ mx.ladderTitle }}</span><span>Record</span><span style="text-align:right">Move</span>
               </div>
               <sc-for list="{{ mx.ladder }}" as="l" hint-placeholder-count="12">
-                <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 56px 56px;gap:10px;align-items:center;padding:8px 0 8px 0;border-bottom:{{ l.rule }};background:{{ l.bg }}">
+                <div class="m-py6" style="display:grid;grid-template-columns:36px minmax(0,1fr) 56px 56px;gap:10px;align-items:center;padding:8px 0 8px 0;border-bottom:{{ l.rule }};background:{{ l.bg }}">
                   <span style="font:600 14px var(--code);color:{{ l.fg }};padding-left:6px">{{ l.rank }}</span>
                   <span style="font:{{ l.weight }} 15px var(--body);color:{{ l.fg }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.name }}</span>
                   <span style="font:400 14px var(--code);color:{{ l.fg }}">{{ l.rec }}</span>
@@ -385,10 +463,10 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
             </div>
             <div style="flex:1.4 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
               <sc-for list="{{ mx.impact }}" as="t" hint-placeholder-count="2">
-                <div style="display:flex;flex-direction:column;padding:18px 20px 12px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
-                  <span style="display:flex;align-items:center;gap:10px;padding:0 0 12px;font:800 26px/1 var(--display);font-stretch:80%;overflow-wrap:anywhere"><span style="flex:none;width:12px;height:12px;border-radius:999px;background:{{ t.color }}"></span>{{ t.name }}</span>
+                <div class="m-card" style="display:flex;flex-direction:column;padding:18px 20px 12px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+                  <span class="m-f22" style="display:flex;align-items:center;gap:10px;padding:0 0 12px;font:800 26px/1 var(--display);font-stretch:80%;overflow-wrap:anywhere"><span style="flex:none;width:12px;height:12px;border-radius:999px;background:{{ t.color }}"></span>{{ t.name }}</span>
                   <sc-for list="{{ t.facts }}" as="f" hint-placeholder-count="4">
-                    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule)">
+                    <div class="m-fact" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule)">
                       <span style="font:500 14px var(--body);color:var(--ink-2)">{{ f.label }}</span>
                       <span style="font:700 18px var(--code);text-align:right;color:{{ f.color }}">{{ f.value }}</span>
                       <span style="grid-column:1 / -1;font:400 13px var(--body);color:var(--ink-2)">{{ f.sub }}</span>
@@ -412,49 +490,49 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </sc-if>
 
     <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-team" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">My team</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Every metric for one team, ranked against the other eleven.</p>
+      <div id="sec-team" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">My team</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Every metric for one team, ranked against the other eleven.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:32px">
         <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline">
-          <span style="font:800 clamp(48px,7vw,104px)/0.85 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--cream);overflow-wrap:anywhere">{{ tm.name }}</span>
-          <span style="font:500 18px var(--body);color:var(--ink-2)">{{ tm.line }}</span>
+          <span class="m-n40" style="font:800 clamp(48px,7vw,104px)/0.85 var(--display);font-stretch:62%;text-transform:uppercase;color:var(--cream);overflow-wrap:anywhere">{{ tm.name }}</span>
+          <span class="m-f14" style="font:500 18px var(--body);color:var(--ink-2)">{{ tm.line }}</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px">
+        <div class="m-g3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px">
           <sc-for list="{{ tm.kpis }}" as="k" hint-placeholder-count="6">
-            <div style="padding:18px 18px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:8px">
-              <span style="font:500 14px var(--body);color:var(--ink-2)">{{ k.label }}</span>
-              <span style="font:800 48px/0.9 var(--display);font-stretch:64%;color:{{ k.color }}">{{ k.value }}</span>
-              <span style="font:400 14px var(--body);color:var(--ink-2)">{{ k.sub }}</span>
+            <div class="m-kpi" style="padding:18px 18px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:8px">
+              <span class="m-f12" style="font:500 14px var(--body);color:var(--ink-2)">{{ k.label }}</span>
+              <span class="m-n28" style="font:800 48px/0.9 var(--display);font-stretch:64%;color:{{ k.color }}">{{ k.value }}</span>
+              <span class="m-f11" style="font:400 14px var(--body);color:var(--ink-2)">{{ k.sub }}</span>
             </div>
           </sc-for>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between">
-            <h2 style="margin:0;font:800 32px/1 var(--display);font-stretch:80%">Trends &amp; streaks</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--body);color:var(--ink-2)">
+            <h2 class="m-h3" style="margin:0;font:800 32px/1 var(--display);font-stretch:80%">Trends &amp; streaks</h2>
+            <div class="m-legend" style="display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--body);color:var(--ink-2)">
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:4px;background:var(--cream);border:2px solid var(--cream)"></span>Won</span>
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:4px;border:2px solid var(--cream)"></span>Lost</span>
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:999px;background:var(--good);border:2px solid var(--good)"></span>Above median</span>
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:999px;border:2px solid var(--rule-strong);background:var(--night)"></span>Below median</span>
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:{{ trendCols }};gap:12px 24px;align-items:center;padding:16px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+          <div class="m-card" style="display:grid;grid-template-columns:{{ trendCols }};gap:12px 24px;align-items:center;padding:16px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
               <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
                 <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ tm.trend.name }}</span>
                 <span style="font:400 13px var(--code);color:var(--ink-2)">{{ tm.trend.line }}</span>
               </div>
               <div role="img" aria-label="{{ tm.trend.aria }}" style="display:flex;flex-direction:column;gap:6px;min-width:0">
                 <div style="display:flex;flex-wrap:wrap;gap:5px">
-                  <sc-for list="{{ tm.trend.sq }}" as="q" hint-placeholder-count="12"><span title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--cream);background:{{ q.bg }}"></span></sc-for>
+                  <sc-for list="{{ tm.trend.sq }}" as="q" hint-placeholder-count="12"><span class="m-sq" title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--cream);background:{{ q.bg }}"></span></sc-for>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:5px">
-                  <sc-for list="{{ tm.trend.ci }}" as="q" hint-placeholder-count="12"><span title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:999px;border:2px solid {{ q.border }};background:{{ q.bg }}"></span></sc-for>
+                  <sc-for list="{{ tm.trend.ci }}" as="q" hint-placeholder-count="12"><span class="m-sq" title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:999px;border:2px solid {{ q.border }};background:{{ q.bg }}"></span></sc-for>
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-                <span style="font:600 15px var(--body)">{{ tm.trend.note }}</span>
+                <span class="m-f13" style="font:600 15px var(--body)">{{ tm.trend.note }}</span>
                 <div style="display:flex;flex-wrap:wrap;gap:6px">
                   <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:2px solid var(--rule);font:500 12px var(--body);color:var(--ink-2)">Unlucky <span style="font:600 12px var(--code);color:var(--bad)">{{ tm.trend.unlucky }}</span></span>
                   <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:2px solid var(--rule);font:500 12px var(--body);color:var(--ink-2)">Lucky <span style="font:600 12px var(--code);color:var(--good)">{{ tm.trend.lucky }}</span></span>
@@ -462,11 +540,11 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
               </div>
             </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+        <div class="m-gap28" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
           <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column">
-            <h2 style="margin:0 0 16px;font:800 32px/1 var(--display);font-stretch:80%">Where you rank</h2>
+            <h2 class="m-h3" style="margin:0 0 16px;font:800 32px/1 var(--display);font-stretch:80%">Where you rank</h2>
             <sc-for list="{{ tm.ranks }}" as="r" hint-placeholder-count="7">
-              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 70px minmax(0,1.6fr) 40px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)">
+              <div class="m-rankrow" style="display:grid;grid-template-columns:minmax(0,1.3fr) 70px minmax(0,1.6fr) 40px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)">
                 <span style="font:500 15px var(--body)">{{ r.label }}</span>
                 <span style="font:600 15px var(--code);text-align:right">{{ r.value }}</span>
                 <span style="position:relative;height:2px;background:var(--rule)">
@@ -477,12 +555,12 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
             </sc-for>
           </div>
           <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column">
-            <h2 style="margin:0 0 16px;font:800 32px/1 var(--display);font-stretch:80%">Week by week</h2>
-            <div style="display:grid;grid-template-columns:36px 30px minmax(0,1fr) 70px 70px 44px;gap:10px;padding:8px 0;border-bottom:2px solid var(--rule);font:500 13px var(--body);color:var(--ink-2)">
+            <h2 class="m-h3" style="margin:0 0 16px;font:800 32px/1 var(--display);font-stretch:80%">Week by week</h2>
+            <div class="m-wkrow" style="display:grid;grid-template-columns:36px 30px minmax(0,1fr) 70px 70px 44px;gap:10px;padding:8px 0;border-bottom:2px solid var(--rule);font:500 13px var(--body);color:var(--ink-2)">
               <span>Wk</span><span></span><span>Opponent</span><span style="text-align:right">Score</span><span style="text-align:right">Against</span><span style="text-align:right">Rank</span>
             </div>
             <sc-for list="{{ tm.weeks }}" as="w" hint-placeholder-count="12">
-              <div style="display:grid;grid-template-columns:36px 30px minmax(0,1fr) 70px 70px 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)">
+              <div class="m-wkrow" style="display:grid;grid-template-columns:36px 30px minmax(0,1fr) 70px 70px 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)">
                 <span style="font:400 14px var(--code);color:var(--ink-2)">{{ w.w }}</span>
                 <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:{{ w.bg }};color:{{ w.fg }};font:700 12px var(--body)">{{ w.res }}</span>
                 <span style="font:500 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ w.opp }}</span>
@@ -498,15 +576,15 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 
 
     <sc-if value="{{ isStand }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-stand" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Standings &amp; playoffs</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Top 6 make the playoffs from week 15. Odds from 10,000 simulations.</p>
+      <div id="sec-stand" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Standings &amp; playoffs</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Top 6 make the playoffs from week 15. Odds from 10,000 simulations.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:48px">
         <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="m-gap6" style="display:flex;flex-direction:column;gap:8px">
             <sc-for list="{{ standRows }}" as="t" hint-placeholder-count="12">
-              <div style="display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 16px;border:2px solid {{ t.cardBorder }};border-radius:20px;background:var(--night-2)">
+              <div class="m-row-card" style="display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 16px;border:2px solid {{ t.cardBorder }};border-radius:20px;background:var(--night-2)">
                 <span style="font:600 14px var(--code);color:var(--ink-2)">{{ t.rank }}</span>
                 <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.name }}</span>
                 <span style="font:600 15px var(--code)">{{ t.rec }}</span>
@@ -544,17 +622,17 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </sc-if>
 
     <sc-if value="{{ isSeason }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-seizoen" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Season</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Every team, every week. SD is the spread of weekly scores.</p>
+      <div id="sec-seizoen" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Season</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Every team, every week. SD is the spread of weekly scores.</p>
       </div>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="m-gap6" style="display:flex;flex-direction:column;gap:8px">
           <sc-for list="{{ heat }}" as="r" hint-placeholder-count="12">
-            <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+            <div class="m-row-card2" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
               <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font:600 14px var(--code)">{{ r.avg }} <span style="color:var(--ink-2);font-weight:400">±{{ r.sd }}</span></span></div>
               <div style="display:grid;grid-template-columns:{{ heatColsNarrow }};gap:3px">
-                <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="12"><span title="{{ c.title }}" style="height:28px;border-radius:999px;background:{{ c.bg }};outline:{{ c.outline }};outline-offset:-2px"></span></sc-for>
+                <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="12"><span class="m-h22" title="{{ c.title }}" style="height:28px;border-radius:999px;background:{{ c.bg }};outline:{{ c.outline }};outline-offset:-2px"></span></sc-for>
               </div>
             </div>
           </sc-for>
@@ -587,10 +665,10 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
         </div>
       </div>
       </sc-if>
-      <div style="margin-top:48px;display:flex;flex-direction:column;gap:14px">
+      <div class="m-mt32" style="margin-top:48px;display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between">
-            <h2 style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Trends &amp; streaks</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--body);color:var(--ink-2)">
+            <h2 class="m-h3" style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Trends &amp; streaks</h2>
+            <div class="m-legend" style="display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--body);color:var(--ink-2)">
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:4px;background:var(--cream);border:2px solid var(--cream)"></span>Won</span>
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:4px;border:2px solid var(--cream)"></span>Lost</span>
               <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:999px;background:var(--good);border:2px solid var(--good)"></span>Above median</span>
@@ -598,21 +676,21 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
             </div>
           </div>
           <sc-for list="{{ trends }}" as="tr" hint-placeholder-count="12">
-            <div style="display:grid;grid-template-columns:{{ trendCols }};gap:12px 24px;align-items:center;padding:16px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+            <div class="m-card" style="display:grid;grid-template-columns:{{ trendCols }};gap:12px 24px;align-items:center;padding:16px 20px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
               <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
                 <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ tr.name }}</span>
                 <span style="font:400 13px var(--code);color:var(--ink-2)">{{ tr.line }}</span>
               </div>
               <div role="img" aria-label="{{ tr.aria }}" style="display:flex;flex-direction:column;gap:6px;min-width:0">
                 <div style="display:flex;flex-wrap:wrap;gap:5px">
-                  <sc-for list="{{ tr.sq }}" as="q" hint-placeholder-count="12"><span title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--cream);background:{{ q.bg }}"></span></sc-for>
+                  <sc-for list="{{ tr.sq }}" as="q" hint-placeholder-count="12"><span class="m-sq" title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--cream);background:{{ q.bg }}"></span></sc-for>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:5px">
-                  <sc-for list="{{ tr.ci }}" as="q" hint-placeholder-count="12"><span title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:999px;border:2px solid {{ q.border }};background:{{ q.bg }}"></span></sc-for>
+                  <sc-for list="{{ tr.ci }}" as="q" hint-placeholder-count="12"><span class="m-sq" title="{{ q.title }}" style="flex:none;width:16px;height:16px;border-radius:999px;border:2px solid {{ q.border }};background:{{ q.bg }}"></span></sc-for>
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-                <span style="font:600 15px var(--body)">{{ tr.note }}</span>
+                <span class="m-f13" style="font:600 15px var(--body)">{{ tr.note }}</span>
                 <div style="display:flex;flex-wrap:wrap;gap:6px">
                   <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:2px solid var(--rule);font:500 12px var(--body);color:var(--ink-2)">Unlucky <span style="font:600 12px var(--code);color:var(--bad)">{{ tr.unlucky }}</span></span>
                   <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:2px solid var(--rule);font:500 12px var(--body);color:var(--ink-2)">Lucky <span style="font:600 12px var(--code);color:var(--good)">{{ tr.lucky }}</span></span>
@@ -621,30 +699,30 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
             </div>
           </sc-for>
       </div>
-      <div style="margin-top:48px">
+      <div class="m-mt32" style="margin-top:48px">
           <div style="display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between">
-              <h2 style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Standings over time</h2>
-              <span style="font:400 14px var(--body);color:var(--ink-2)">Hover a line or name to trace a team</span>
+              <h2 class="m-h3" style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Standings over time</h2>
+              <span style="font:400 14px var(--body);color:var(--ink-2)">{{ bumpHint }}</span>
             </div>
-            <div style="border:2px solid var(--rule);border-radius:20px;padding:20px 16px 12px">{{ bump }}</div>
+            <div class="m-bump" style="border:2px solid var(--rule);border-radius:20px;padding:20px 16px 12px">{{ bump }}</div>
             </div>
         </div>
     </sc-if>
 
     <sc-if value="{{ isManagers }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-managers" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Managers</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Points scored as a share of the best possible lineup each week.</p>
+      <div id="sec-managers" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Managers</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Points scored as a share of the best possible lineup each week.</p>
       </div>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="m-gap6" style="display:flex;flex-direction:column;gap:8px">
           <sc-for list="{{ effRows }}" as="e" hint-placeholder-count="12">
-            <div style="display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+            <div class="m-row-card" style="display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
               <span style="font:600 14px var(--code);color:var(--ink-2)">{{ e.rank }}</span>
               <span style="font:600 16px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ e.name }}</span>
               <span style="font:600 15px var(--code);color:{{ e.color }}">{{ e.eff }}</span>
-              <span style="grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:3px"><sc-for list="{{ e.spark }}" as="s" hint-placeholder-count="12"><span style="flex:none;width:24px;height:24px;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};border:2px solid {{ s.border }};display:inline-flex;align-items:center;justify-content:center;font:600 9px/1 var(--code)">{{ s.rk }}</span></sc-for></span>
+              <span class="m-spark" style="grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:3px"><sc-for list="{{ e.spark }}" as="s" hint-placeholder-count="12"><span style="flex:none;width:24px;height:24px;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};border:2px solid {{ s.border }};display:inline-flex;align-items:center;justify-content:center;font:600 9px/1 var(--code)">{{ s.rk }}</span></sc-for></span>
               <span style="grid-column:2 / -1;font:400 13px var(--body);color:var(--ink-2)">{{ e.left }} points left per week · {{ e.perfect }} perfect</span>
             </div>
           </sc-for>
@@ -686,18 +764,18 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </sc-if>
 
     <sc-if value="{{ isDraft }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-draft" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Draft decisions</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Snake draft, 16 rounds. Colour shows value against draft position.</p>
+      <div id="sec-draft" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Draft decisions</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Snake draft, 16 rounds. Colour shows value against draft position.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:20px">
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
           <div role="group" aria-label="Filter picks" style="display:flex;gap:6px;flex-wrap:wrap">
             <sc-for list="{{ draftFilters }}" as="f" hint-placeholder-count="3">
-              <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="min-height:40px;padding:0 16px;border-radius:999px;border:2px solid {{ f.border }};background:{{ f.bg }};color:{{ f.fg }};font:600 14px var(--body);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .15s" style-hover="border-color:var(--pink)" style-active="transform:scale(.95)">{{ f.label }}</button>
+              <button class="m-pill" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="min-height:40px;padding:0 16px;border-radius:999px;border:2px solid {{ f.border }};background:{{ f.bg }};color:{{ f.fg }};font:600 14px var(--body);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .15s" style-hover="border-color:var(--pink)" style-active="transform:scale(.95)">{{ f.label }}</button>
             </sc-for>
           </div>
-          <span style="font:400 14px var(--body);color:var(--ink-2)">WR20 to WR13 means drafted as the 20th WR, now 13th.</span>
+          <span class="m-f12" style="font:400 14px var(--body);color:var(--ink-2)">WR20 to WR13 means drafted as the 20th WR, now 13th.</span>
         </div>
         <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:6px">
@@ -737,17 +815,17 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </sc-if>
 
     <sc-if value="{{ isLuck }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-geluk" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Luck</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Who won more than their points deserved, and who did not.</p>
+      <div id="sec-geluk" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Luck</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Who won more than their points deserved, and who did not.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:56px">
+      <div class="m-gap32" style="display:flex;flex-direction:column;gap:56px">
         <div style="display:flex;flex-direction:column;gap:16px">
-          <h2 style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Wins above expected</h2>
-          <p style="margin:0;font:400 16px/1.5 var(--body);color:var(--ink-2);max-width:60ch">Actual wins minus all-play expected wins. Right is lucky, left is not.</p>
+          <h2 class="m-h3" style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Wins above expected</h2>
+          <p class="m-f14" style="margin:0;font:400 16px/1.5 var(--body);color:var(--ink-2);max-width:60ch">Actual wins minus all-play expected wins. Right is lucky, left is not.</p>
           <div style="display:flex;flex-direction:column;border-top:2px solid var(--rule)">
             <sc-for list="{{ luckRows }}" as="l" hint-placeholder-count="12">
-              <div style="display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) minmax(0,1fr) 60px;gap:0;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)">
+              <div class="m-luckrow" style="display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) minmax(0,1fr) 60px;gap:0;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)">
                 <span style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px">{{ l.name }}</span>
                 <span style="display:flex;justify-content:flex-end;border-right:2px solid var(--cream);height:20px"><span style="width:{{ l.negW }};height:100%;background:var(--bad);border-radius:999px 0 0 999px;transform-origin:right;transform:scaleX({{ l.grow }});transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ l.delay }}"></span></span>
                 <span style="display:flex;height:20px"><span style="width:{{ l.posW }};height:100%;background:var(--good);border-radius:0 999px 999px 0;transform-origin:left;transform:scaleX({{ l.grow }});transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ l.delay }}"></span></span>
@@ -757,12 +835,12 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:16px">
-          <h2 style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">True wins</h2>
-          <p style="margin:0;font:400 16px/1.5 var(--body);color:var(--ink-2);max-width:60ch">Each row plays every column's schedule. The outlined cell is the schedule it actually got.</p>
+          <h2 class="m-h3" style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">True wins</h2>
+          <p class="m-f14" style="margin:0;font:400 16px/1.5 var(--body);color:var(--ink-2);max-width:60ch">Each row plays every column's schedule. The outlined cell is the schedule it actually got.</p>
           <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:6px">
               <sc-for list="{{ twRows }}" as="r" hint-placeholder-count="12">
-                <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)"><span style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font:600 14px var(--code)">{{ r.total }}</span></div>
+                <div class="m-py9" style="display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)"><span style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font:600 14px var(--code)">{{ r.total }}</span></div>
               </sc-for>
             </div>
           </sc-if>
@@ -791,20 +869,20 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     </sc-if>
 
     <sc-if value="{{ isRosters }}" hint-placeholder-val="{{ false }}">
-      <div id="sec-rosters" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
-        <h2 style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Rosters</h2>
-        <p style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Starter points by position for all teams. Pick one for its roster.</p>
+      <div id="sec-rosters" class="m-sh" style="display:{{ secHeadDisplay }};flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-top:28px;margin-top:24px;border-top:2px solid var(--rule)">
+        <h2 class="m-h2" style="margin:0;font:800 clamp(36px,4.4vw,64px)/0.9 var(--display);font-stretch:80%">Rosters</h2>
+        <p class="m-f14" style="margin:0;font:400 16px/1.45 var(--body);color:var(--ink-2);max-width:44ch">Starter points by position for all teams. Pick one for its roster.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:48px">
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between">
-            <h2 style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Points by position</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:14px;font:500 13px var(--body);color:var(--ink-2)">
+            <h2 class="m-h3" style="margin:0;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">Points by position</h2>
+            <div class="m-legend" style="display:flex;flex-wrap:wrap;gap:14px;font:500 13px var(--body);color:var(--ink-2)">
               <sc-for list="{{ posKey }}" as="k" hint-placeholder-count="6"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:999px;background:{{ k.color }}"></span>{{ k.pos }}</span></sc-for>
             </div>
           </div>
           <sc-for list="{{ posRows }}" as="r" hint-placeholder-count="12">
-            <div style="display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;padding:3px 0;color:var(--cream)">
+            <div class="m-posrow" style="display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;padding:3px 0;color:var(--cream)">
               <span style="font:{{ r.weight }} 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span>
               <span style="display:flex;gap:2px;height:26px;border-radius:999px;overflow:hidden;opacity:{{ r.op }};transition:opacity .2s">
                 <sc-for list="{{ r.segs }}" as="s" hint-placeholder-count="6">
@@ -815,8 +893,8 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
           </sc-for>
         </div>
         <div style="display:flex;flex-direction:column">
-          <h2 style="margin:0 0 16px;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">{{ rosterTitle }}</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font:400 13px var(--body);color:var(--ink-2)">
+          <h2 class="m-h3" style="margin:0 0 16px;font:800 clamp(32px,3.6vw,48px)/1 var(--display);font-stretch:80%">{{ rosterTitle }}</h2>
+          <div class="m-legend" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font:400 13px var(--body);color:var(--ink-2)">
             <span>Season pts by position rank:</span>
             <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:var(--tier-good)"></span>RB/WR top 12, others top 6</span>
             <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:var(--tier-ok)"></span>RB/WR 13–24, others 7–12</span>
@@ -850,12 +928,12 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
           </div>
           </sc-if>
           <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="m-gap6" style="display:flex;flex-direction:column;gap:8px">
           <sc-for list="{{ rosterRows }}" as="p" hint-placeholder-count="16">
-            <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="position:relative;flex:none;width:36px;height:36px;border-radius:999px;overflow:hidden;background:var(--night-3);border:2px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;font:700 11px var(--body);color:var(--ink-2)">{{ p.ph.ini }}<span style="position:absolute;inset:0;background-image:{{ p.ph.img }};background-size:{{ p.ph.fit }};background-position:center 25%;background-repeat:no-repeat"></span></span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.name }}</span><span style="font:400 12px var(--code);color:var(--ink-2)">{{ p.slot }} · {{ p.pos }} · {{ p.team }} · {{ p.rank }}</span></span><span style="font:600 15px var(--code);color:{{ p.ptsColor }}">{{ p.pts }}</span></div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px var(--body);color:var(--ink-2)"><span>{{ p.ppg }} per game</span><span>Last 4 avg {{ p.l4avg }}</span><span>Missed {{ p.missed }}</span></div>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 13px var(--body)"><span>{{ p.howLine }}</span><sc-if value="{{ p.howTag }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:{{ p.howTagBg }};color:var(--night);font:600 11px var(--body);white-space:nowrap">{{ p.howTag }}</span></sc-if></div>
+            <div class="m-row-card2" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2)">
+              <div class="m-gap6" style="display:flex;align-items:center;gap:10px;min-width:0"><span style="position:relative;flex:none;width:36px;height:36px;border-radius:999px;overflow:hidden;background:var(--night-3);border:2px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;font:700 11px var(--body);color:var(--ink-2)">{{ p.ph.ini }}<span style="position:absolute;inset:0;background-image:{{ p.ph.img }};background-size:{{ p.ph.fit }};background-position:center 25%;background-repeat:no-repeat"></span></span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font:600 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.name }}</span><span style="font:400 12px var(--code);color:var(--ink-2)">{{ p.slot }} · {{ p.pos }} · {{ p.team }} · {{ p.rank }}</span></span><span style="font:600 15px var(--code);color:{{ p.ptsColor }}">{{ p.pts }}</span></div>
+              <div class="m-f12" style="display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px var(--body);color:var(--ink-2)"><span>{{ p.ppg }} per game</span><span>Last 4 avg {{ p.l4avg }}</span><span>Missed {{ p.missed }}</span></div>
+              <div class="m-f12" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 13px var(--body)"><span>{{ p.howLine }}</span><sc-if value="{{ p.howTag }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:{{ p.howTagBg }};color:var(--night);font:600 11px var(--body);white-space:nowrap">{{ p.howTag }}</span></sc-if></div>
             </div>
           </sc-for>
           </div>
@@ -868,9 +946,9 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
     <sc-if value="{{ isUitleg }}" hint-placeholder-val="{{ false }}">
       <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px">
         <sc-for list="{{ glossary }}" as="g" hint-placeholder-count="9">
-          <div style="padding:22px 20px 26px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:10px">
-            <dt style="font:800 26px/1 var(--display);font-stretch:80%;color:var(--cream)">{{ g.term }}</dt>
-            <dd style="margin:0;font:400 16px/1.5 var(--body);color:var(--ink-2)">{{ g.def }}</dd>
+          <div class="m-card" style="padding:22px 20px 26px;border:2px solid var(--rule);border-radius:20px;background:var(--night-2);display:flex;flex-direction:column;gap:10px">
+            <dt class="m-f22" style="font:800 26px/1 var(--display);font-stretch:80%;color:var(--cream)">{{ g.term }}</dt>
+            <dd class="m-f15" style="margin:0;font:400 16px/1.5 var(--body);color:var(--ink-2)">{{ g.def }}</dd>
           </div>
         </sc-for>
       </dl>
@@ -882,22 +960,22 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 </main>
 
 <sc-if value="{{ toastShow }}" hint-placeholder-val="{{ false }}">
-  <div role="status" style="position:fixed;right:20px;bottom:20px;z-index:50;width:min(380px,calc(100vw - 40px));padding:18px 18px 18px 20px;border-radius:20px;background:var(--cream);color:var(--night);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px;opacity:{{ toastIn }};transform:translateY({{ toastY }});transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)">
+  <div class="m-toast" role="status" style="position:fixed;right:20px;bottom:20px;z-index:50;width:min(380px,calc(100vw - 40px));padding:18px 18px 18px 20px;border-radius:20px;background:var(--cream);color:var(--night);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px;opacity:{{ toastIn }};transform:translateY({{ toastY }});transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
       <span style="display:flex;align-items:center;gap:8px;font:700 12px var(--body);text-transform:uppercase;letter-spacing:0.04em"><span style="width:10px;height:10px;border-radius:999px;background:var(--pink)"></span>New results</span>
       <button onClick="{{ closeToast }}" aria-label="Dismiss" style="width:32px;height:32px;border-radius:999px;border:0;background:transparent;color:var(--night);font:700 18px/1 var(--body);cursor:pointer" style-hover="background:rgba(14,9,40,.08)">×</button>
     </div>
-    <span style="font:800 32px/0.95 var(--display);font-stretch:64%;text-transform:uppercase">{{ toastTitle }}</span>
-    <span style="font:400 15px/1.45 var(--body)">{{ toastBody }}</span>
-    <a href="#/matchup" onClick="{{ closeToast }}" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pink);color:var(--night);font:700 15px var(--body);text-decoration:none;transition:transform .15s" style-hover="color:var(--night);transform:translateY(-1px)" style-active="transform:scale(.96)">See the results</a>
+    <span class="m-n24" style="font:800 32px/0.95 var(--display);font-stretch:64%;text-transform:uppercase">{{ toastTitle }}</span>
+    <span class="m-f13" style="font:400 15px/1.45 var(--body)">{{ toastBody }}</span>
+    <a class="m-btn" href="#/matchup" onClick="{{ closeToast }}" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pink);color:var(--night);font:700 15px var(--body);text-decoration:none;transition:transform .15s" style-hover="color:var(--night);transform:translateY(-1px)" style-active="transform:scale(.96)">See the results</a>
   </div>
 </sc-if>
 
 <footer style="border-top:2px solid var(--rule)">
-  <div style="max-width:1280px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px">
+  <div class="m-foot" style="max-width:1280px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px">
     <div style="display:flex;align-items:center;gap:14px">
       <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd04a%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ff8c42%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff4f9a%22%3E%3C%2Fstop%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22k%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230e0928%22%3E%3C%2Fstop%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232d1a6e%22%3E%3C%2Fstop%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22t%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20rx%3D%2218%22%3E%3C%2Frect%3E%3C%2FclipPath%3E%3Cmask%20id%3D%22m%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23fff%22%3E%3C%2Frect%3E%3Crect%20y%3D%2236%22%20width%3D%2272%22%20height%3D%221.4%22%3E%3C%2Frect%3E%3Crect%20y%3D%2239.2%22%20width%3D%2272%22%20height%3D%221.9%22%3E%3C%2Frect%3E%3Crect%20y%3D%2242.4%22%20width%3D%2272%22%20height%3D%222.4%22%3E%3C%2Frect%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url(%23t)%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22url(%23k)%22%3E%3C%2Frect%3E%3Cg%20mask%3D%22url(%23m)%22%3E%3Cg%20transform%3D%22rotate(-22%2036%2030)%22%3E%3Cpath%20d%3D%22M9%2030Q36%207%2063%2030Q36%2053%209%2030Z%22%20fill%3D%22url(%23s)%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18.5%2022.5Q20.5%2030%2018.5%2037.5M53.5%2022.5Q51.5%2030%2053.5%2037.5%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf4%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M27%2030H45M29.5%2027.6V32.4M33.5%2027.6V32.4M37.5%2027.6V32.4M41.5%2027.6V32.4%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf4%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fg%3E%3C%2Fg%3E%3Crect%20y%3D%2245%22%20width%3D%2272%22%20height%3D%2227%22%20fill%3D%22%230e0928%22%3E%3C%2Frect%3E%3Cpolygon%20points%3D%2233.6%2C45%2038.4%2C45%2064%2C72%208%2C72%22%20fill%3D%22%232d1a6e%22%3E%3C%2Fpolygon%3E%3Cpath%20d%3D%22M33.6%2045%208%2072M38.4%2045%2064%2072%22%20stroke%3D%22%23ff4f9a%22%20stroke-width%3D%221.6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M35.6%2049h.8l.6%205h-2zM35%2058.5h2l1%209h-4z%22%20fill%3D%22%23fffaf4%22%3E%3C%2Fpath%3E%3Crect%20y%3D%2244.2%22%20width%3D%2272%22%20height%3D%221.6%22%20fill%3D%22%23ff8c42%22%3E%3C%2Frect%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="44" height="44" style="display:block;flex:none;width:44px;height:44px;border-radius:11px">
-      <span style="font:800 28px/1 var(--display);font-stretch:64%;text-transform:uppercase">Road to Glory Redraft</span>
+      <span class="m-f22" style="font:800 28px/1 var(--display);font-stretch:64%;text-transform:uppercase">Road to Glory Redraft</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;font:400 14px/1.5 var(--body);color:var(--ink-2)">
       <div style="display:flex;flex-wrap:wrap;gap:24px">
@@ -906,7 +984,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
         <span>Run it yourself:</span>
-        <code style="font:400 13px var(--code);color:var(--cream);padding:6px 12px;border-radius:999px;background:var(--night-2);border:2px solid var(--rule)">python3 build.py --league &lt;id&gt;</code>
+        <code class="m-code" style="font:400 13px var(--code);color:var(--cream);padding:6px 12px;border-radius:999px;background:var(--night-2);border:2px solid var(--rule)">python3 build.py --league &lt;id&gt;</code>
         <button onClick="{{ copy }}" style="min-height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--rule-strong);background:transparent;color:var(--cream);font:700 13px var(--body);cursor:pointer;transition:border-color .15s" style-hover="border-color:var(--pink)" style-active="transform:scale(.95)">{{ copyLabel }}</button>
       </div>
       <span style="max-width:52ch">Photos on Unsplash by <a href="https://unsplash.com/@weirick" style="color:var(--ink-2)">Jake Weirick</a>, <a href="https://unsplash.com/@aussiedave" style="color:var(--ink-2)">Dave Adamson</a>, <a href="https://unsplash.com/@danielvandenberg" style="color:var(--ink-2)">Daniel van den Berg</a>, <a href="https://unsplash.com/@official_jeww" style="color:var(--ink-2)">Ashton Clark</a>, <a href="https://unsplash.com/@thomascpark" style="color:var(--ink-2)">Thomas Park</a>, <a href="https://unsplash.com/@kkhoey2004" style="color:var(--ink-2)">James Hoey</a>, <a href="https://unsplash.com/@24ameer" style="color:var(--ink-2)">Ameer Basheer</a> and <a href="https://unsplash.com/@genefoto" style="color:var(--ink-2)">Gene Gallin</a></span>
@@ -992,6 +1070,7 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onResize = () => { const n = window.innerWidth < 700; if (n !== this.state.narrow) this.setState({ narrow: n }); }; window.addEventListener('resize', this.onResize); this.onResize();
   }
+  componentDidUpdate() { const k = this.state.page + '|' + this.state.navPage + '|' + this.state.narrow; if (k === this._navKey) return; this._navKey = k; const a = document.querySelector('nav a[aria-current="page"]'), box = a && a.parentNode; if (box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: Math.max(0, a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2), behavior: 'smooth' }); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('scroll', this.onScroll); clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.fieldTimer); clearTimeout(this.toastT); }
   route(anim) {
     const page = (location.hash.replace(/^#\/?/, '') || (this.props.startTab ?? 'home'));
@@ -1036,23 +1115,23 @@ class Component extends DCLogic {
   nth(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   ph(name) { const e = this.E && this.E[name], ini = (name || '').split(' ').filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join(''); if (!e) return { img: 'none', ini, fit: 'cover' }; if (e.startsWith('t:')) { const t = { was: 'wsh' }[e.slice(2)] || e.slice(2); return { img: `url('https://a.espncdn.com/i/teamlogos/nfl/500/${t}.png')`, ini: '', fit: '78%' }; } return { img: `url('https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${e}.png&w=160&h=116&scale=crop')`, ini, fit: 'cover' }; }
   bumpSvg(C) {
-    const h = React.createElement, W = 1000, H = 380, L = 30, R = 150, Tp = 10, B = 30;
+    const h = React.createElement, nar = this.state.narrow, W = nar ? 560 : 1000, H = nar ? 420 : 380, L = nar ? 24 : 30, R = nar ? 116 : 150, Tp = 10, B = 30, fs = nar ? 13 : 12;
     const x = i => L + (W - L - R) * i / (C.wk.length - 1), y = r => Tp + (H - Tp - B) * (r - 1) / 11;
     const sel = this.state.bumpTeam ?? C.st[0].id, kids = [];
-    for (let r = 1; r <= 12; r++) kids.push(h('text', { key: 'r' + r, x: 4, y: y(r) + 4, fill: 'var(--ink-2)', style: { font: '400 12px var(--code)' } }, r));
+    for (let r = 1; r <= 12; r++) kids.push(h('text', { key: 'r' + r, x: 4, y: y(r) + 4, fill: 'var(--ink-2)', style: { font: '400 ' + fs + 'px var(--code)' } }, r));
     kids.push(h('line', { key: 'cut', x1: L, x2: W - R, y1: (y(6) + y(7)) / 2, y2: (y(6) + y(7)) / 2, stroke: 'var(--cream)', strokeDasharray: '4 4', strokeWidth: 1.5 }));
-    C.wk.forEach((w, i) => kids.push(h('text', { key: 'w' + w, x: x(i), y: H - 8, textAnchor: 'middle', fill: 'var(--ink-2)', style: { font: '400 12px var(--code)' } }, 'W' + w)));
+    C.wk.forEach((w, i) => kids.push(h('text', { key: 'w' + w, x: x(i), y: H - 8, textAnchor: 'middle', fill: 'var(--ink-2)', style: { font: '400 ' + fs + 'px var(--code)' } }, 'W' + w)));
     const lines = [...C.rankTime].sort((a, b) => (a.id === sel) - (b.id === sel));
     lines.forEach(l => {
       const on = l.id === sel, pts = l.ranks.map((r, i) => `${x(i)},${y(r)}`).join(' ');
       const pick = () => this.state.bumpTeam !== l.id && this.setState({ bumpTeam: l.id });
-      kids.push(h('polyline', { key: 'h' + l.id, points: pts, fill: 'none', stroke: 'transparent', strokeWidth: 14, onMouseEnter: pick, style: { cursor: 'pointer' } }));
+      kids.push(h('polyline', { key: 'h' + l.id, points: pts, fill: 'none', stroke: 'transparent', strokeWidth: 14, onMouseEnter: pick, onClick: pick, style: { cursor: 'pointer' } }));
       kids.push(h('polyline', { key: 'l' + l.id, points: pts, pointerEvents: 'none', fill: 'none', stroke: on ? 'var(--pink)' : 'var(--rule-strong)', strokeWidth: on ? 4 : 1.5, strokeLinejoin: 'round', opacity: on ? 1 : 0.7, style: { transition: 'stroke .2s, opacity .2s' } }));
       if (on) l.ranks.forEach((r, i) => kids.push(h('circle', { key: 'c' + i, cx: x(i), cy: y(r), r: 5, fill: 'var(--pink)' })));
       const last = l.ranks[l.ranks.length - 1];
-      kids.push(h('text', { key: 't' + l.id, onMouseEnter: pick, x: W - R + 10, y: y(last) + 4, fill: on ? 'var(--pink)' : 'var(--ink-2)', style: { font: `${on ? 700 : 400} 12px var(--body)` } }, C.nm[l.id]));
+      kids.push(h('text', { key: 't' + l.id, onMouseEnter: pick, onClick: pick, x: W - R + 10, y: y(last) + 4, fill: on ? 'var(--pink)' : 'var(--ink-2)', style: { font: `${on ? 700 : 400} ${fs}px var(--body)`, cursor: 'pointer' } }, C.nm[l.id]));
     });
-    return h('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Standings rank by week', style: { display: 'block', overflow: 'visible' } }, kids);
+    return h('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Standings rank by week', style: { display: 'block', overflow: 'visible', minWidth: nar ? W + 'px' : 0 } }, kids);
   }
   renderVals() {
     const S = this.state, C = this.C, page = S.page, gi = this.GROUPS.findIndex(g => g[0] === page), G = this.GROUPS[gi];
@@ -1062,7 +1141,7 @@ class Component extends DCLogic {
     const base = {
       fDisplay: f[0], fBody: f[1], fCode: f[2], progress: S.progress.toFixed(4),
       enterOp: S.enter ? 1 : 0, enterY: S.enter ? '0px' : '14px',
-      markSize: S.narrow ? '64px' : '84px', trendCols: S.narrow ? 'minmax(0,1fr)' : 'minmax(140px,1fr) minmax(0,1.4fr) minmax(0,1.3fr)', narrow: S.narrow, wide: !S.narrow, slotCols: S.narrow ? '0px minmax(0,1fr) 52px minmax(0,1fr) 0px' : '48px minmax(0,1fr) 64px minmax(0,1fr) 48px', avDisplay: S.narrow ? 'none' : 'inline-flex',
+      markSize: S.narrow ? '48px' : '84px', bumpHint: S.narrow ? 'Tap a line or name to trace a team, swipe for more weeks' : 'Hover a line or name to trace a team', trendCols: S.narrow ? 'minmax(0,1fr)' : 'minmax(140px,1fr) minmax(0,1.4fr) minmax(0,1.3fr)', narrow: S.narrow, wide: !S.narrow, slotCols: S.narrow ? 'minmax(0,1fr) 44px minmax(0,1fr)' : '48px minmax(0,1fr) 64px minmax(0,1fr) 48px', avDisplay: S.narrow ? 'none' : 'inline-flex',
       tierKey: [['var(--tier-good)', 'Over 110% of projection'], ['var(--tier-ok)', '90 to 110%'], ['var(--tier-bad)', 'Under 90%'], ['var(--cream)', 'No projection']].map(([color, label]) => ({ color, label })),
       teamOpts: [], teamVal: '', pickTeam: e => this.setState({ team: +e.target.value, mg: null }),
       tabs: this.GROUPS.map(p => { const on = p[0] === (S.navPage ?? page); return { label: p[1], href: '#/' + (p[0] === 'home' ? '' : p[0]), current: on ? 'page' : undefined, bg: on ? 'var(--pink)' : 'transparent', fg: on ? 'var(--night)' : 'var(--cream)', hoverFg: on ? 'var(--night)' : 'var(--pink)', border: on ? 'var(--pink)' : 'var(--rule)' }; }),
@@ -1221,7 +1300,7 @@ class Component extends DCLogic {
       const col = this.SC;
       base.posKey = this.POS.map(p => ({ pos: p, color: col[p] }));
       base.posRows = C.st.map(t => { const tot = {}; t.R.forEach(x => Object.entries(x.pos || {}).forEach(([p, v]) => tot[p] = (tot[p] || 0) + v)); const all = Object.values(tot).reduce((s, v) => s + v, 0) || 1;
-        return { name: t.name, weight: t.id === teamId ? 700 : 400, op: t.id === teamId ? 1 : 0.55, pick: () => this.setState({ team: t.id }), segs: this.POS.map(p => ({ grow: ((tot[p] || 0) / all * 100).toFixed(2), color: col[p], label: `${p} ${Math.round((tot[p] || 0) / all * 100)}%` })) }; });
+        return { name: t.name, weight: t.id === teamId ? 700 : 400, op: t.id === teamId ? 1 : 0.55, pick: () => this.setState({ team: t.id }), segs: this.POS.map(p => ({ grow: ((tot[p] || 0) / all * 100).toFixed(2), color: col[p], label: S.narrow ? (Math.round((tot[p] || 0) / all * 100) >= 8 ? Math.round((tot[p] || 0) / all * 100) + '%' : '') : `${p} ${Math.round((tot[p] || 0) / all * 100)}%` })) }; });
       const ro = S.D.rosters.find(r => r.id === teamId), slotL = ['Bench', 'Starter', 'IR'];
       base.rosterTitle = C.nm[teamId] + ' roster';
       base.rosterRows = [...ro.players].sort((a, b) => (b[5] === 1) - (a[5] === 1) || this.POS.indexOf(a[1]) - this.POS.indexOf(b[1]) || (b[4] || 0) - (a[4] || 0)).map(p => ({ slot: slotL[p[5]], slotColor: p[5] === 1 ? 'var(--cream)' : p[5] === 2 ? 'var(--bad)' : 'var(--ink-2)', pid: p[6], name: p[0], ph: this.ph(p[0]), team: p[2] || 'FA', pos: p[1], color: col[p[1]] || 'var(--rule-strong)', rank: p[3] ? p[1] + p[3] : '–', pts: p[4] != null ? p[4].toFixed(1) : '–', ptsColor: (() => { if (!p[3]) return 'var(--cream)'; const lim = ['RB', 'WR'].includes(p[1]) ? [12, 24] : [6, 12]; return p[3] <= lim[0] ? 'var(--tier-good)' : p[3] <= lim[1] ? 'var(--tier-ok)' : 'var(--tier-bad)'; })() }));
