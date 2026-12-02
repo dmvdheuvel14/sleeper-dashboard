@@ -27,7 +27,8 @@ def trim_matchups(rows):
 def trim_tx(rows):
     return [{"type": t["type"], "leg": t.get("leg"), "created": t.get("created"),
              "adds": t.get("adds") or {}, "drops": t.get("drops") or {}, "roster_ids": t.get("roster_ids") or [],
-             "draft_picks": t.get("draft_picks") or [], "waiver_budget": t.get("waiver_budget") or []}
+             "draft_picks": t.get("draft_picks") or [], "waiver_budget": t.get("waiver_budget") or [],
+             "bid": (t.get("settings") or {}).get("waiver_bid")}
             for t in rows if t.get("status") == "complete"]
 
 
@@ -58,7 +59,7 @@ def fill_k_def_ranks(st):
 def trim_player(p):
     return {"name": p.get("full_name") or f"{p.get('first_name','')} {p.get('last_name','')}".strip(),
             "pos": p.get("position"), "fpos": p.get("fantasy_positions") or [p.get("position")],
-            "team": p.get("team"), "inj": p.get("injury_status")}
+            "team": p.get("team"), "inj": p.get("injury_status"), "espn": p.get("espn_id")}
 
 
 def main():
