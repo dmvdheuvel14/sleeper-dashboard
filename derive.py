@@ -168,6 +168,19 @@ def main():
 
     # ---------- matchups.json ----------
     proj = S.get("proj") or {}
+    # Freeze each player's projection at kickoff: once he has stats for the week being played,
+    # keep the projection from the previous run (the last one before his game) instead of Sleeper's newer number.
+    old_m_path = DATA / "matchups.json"
+    old_next = (json.loads(old_m_path.read_text()).get("next") if old_m_path.exists() else None) or {}
+    frozen = {}
+    for g in old_next.get("games") or []:
+        for sd in g:
+            for row in sd["st"]:
+                frozen[(old_next.get("w"), sd["id"], row[1])] = row[4]
+    sx = S.get("statx") or {}
+    def kicked_off(pid, w):
+        x = (sx.get("p") or {}).get(pid) if sx.get("w") == w else None
+        return bool(x and (x.get("gp") or x.get("pts_ppr")))
     def side(m, w, done):
         pw = proj.get(str(w)) or {}
         st_rows = []
@@ -175,7 +188,10 @@ def main():
             if not pid or pid == "0":
                 st_rows.append([slot, "Empty", "", "", 0, 0 if done else None, ""]); continue
             x = ((stats.get(w) or {}).get("p") or {}).get(pid)
-            st_rows.append([slot, name(pid), pos(pid), team(pid), num(r1(pw.get(pid) or 0)),
+            pr = num(r1(pw.get(pid) or 0))
+            if not done and kicked_off(pid, w) and (w, m["roster_id"], name(pid)) in frozen:
+                pr = frozen[(w, m["roster_id"], name(pid))]
+            st_rows.append([slot, name(pid), pos(pid), team(pid), pr,
                             num(r1(m["players_points"].get(pid) or 0)) if done else None, stat_line(pos(pid), x) if done else ""])
         bench = []
         if done:
